@@ -1,0 +1,87 @@
+{
+  "updated": "2026-12-05",
+  "categories": [
+    {
+      "key": "standards",
+      "name": "准则与法规",
+      "en": "Standards & Rules",
+      "desc": "查条文、查口径的官方索引"
+    },
+    {
+      "key": "learn",
+      "name": "学习与备考",
+      "en": "Learning",
+      "desc": "课程、科目资源与资料入口"
+    },
+    {
+      "key": "tools",
+      "name": "工具与导航",
+      "en": "Tools & Navigation",
+      "desc": "效率工具、实务场景与网址合集"
+    },
+    {
+      "key": "research",
+      "name": "研究与期刊",
+      "en": "Research",
+      "desc": "学术出版物与行业研究"
+    }
+  ],
+  "items": [
+    {
+      "cat": "standards",
+      "name": "IFRS 会计准则目录",
+      "en": "IFRS Accounting Standards Navigator",
+      "desc": "IFRS Foundation 官方索引：IFRS / IAS 各项准则、解释公告、概念框架与术语表。",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/",
+      "domain": "ifrs.org"
+    },
+    {
+      "cat": "learn",
+      "name": "ACCA 科目资源汇总",
+      "en": "ACCA 中文官网 · 学习支持",
+      "desc": "ACCA 中文官网的学习支持页，汇总各科目资源、练习平台与备考支持入口。",
+      "url": "https://www.accaglobal.com.cn/student/exam-support-resources/subject-learning-source-overview.html",
+      "domain": "accaglobal.com.cn"
+    },
+    {
+      "cat": "learn",
+      "name": "超星学习门户",
+      "en": "Chaoxing Portal",
+      "desc": "课程与资料的门户入口，通常需要登录后使用。",
+      "url": "http://2274hq.portal.chaoxing.com/",
+      "domain": "portal.chaoxing.com"
+    },
+    {
+      "cat": "tools",
+      "name": "MaoNav 审计导航",
+      "en": "MaoNav",
+      "desc": "按主题整理的网址书签：法规库、诉讼仲裁、知识产权等；另含审计文库、函证与工具箱入口。",
+      "url": "https://nav.maoyanqing.com/",
+      "domain": "nav.maoyanqing.com"
+    },
+    {
+      "cat": "tools",
+      "name": "茶瓜子的休闲馆",
+      "en": "cgzcpa.com",
+      "desc": "审计效率场景、Excel / Word 插件、审计笔记与常用网站导航的合集。",
+      "url": "https://www.cgzcpa.com/home",
+      "domain": "cgzcpa.com"
+    },
+    {
+      "cat": "tools",
+      "name": "效率视界",
+      "en": "52xlsj.com",
+      "desc": "分享工具、技能与思维：审计工具箱、批量处理小工具与 AI 实战笔记。",
+      "url": "https://52xlsj.com/",
+      "domain": "52xlsj.com"
+    },
+    {
+      "cat": "research",
+      "name": "AAA 期刊平台",
+      "en": "American Accounting Association Publications",
+      "desc": "美国会计学会旗下学术期刊的出版平台，覆盖会计、审计、税务与信息系统等方向。",
+      "url": "https://publications.aaahq.org/",
+      "domain": "publications.aaahq.org"
+    }
+  ]
+}

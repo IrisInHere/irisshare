@@ -1,0 +1,522 @@
+{
+  "lesson": "Ch01-1",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "audio": "audio/Ch01-1.words.mp3",
+  "duration": 93.48,
+  "note": "key=页面加粗词归一化文本, say=实际朗读文本; 点击词条跳到 s 播放, e 处暂停",
+  "items": [
+    {
+      "i": 0,
+      "s": 0.0,
+      "e": 1.344,
+      "dur": 1.344,
+      "key": "allegiance",
+      "say": "allegiance"
+    },
+    {
+      "i": 1,
+      "s": 1.344,
+      "e": 2.664,
+      "dur": 1.32,
+      "key": "sentiments",
+      "say": "sentiments"
+    },
+    {
+      "i": 2,
+      "s": 2.664,
+      "e": 3.84,
+      "dur": 1.176,
+      "key": "aversion",
+      "say": "aversion"
+    },
+    {
+      "i": 3,
+      "s": 3.84,
+      "e": 4.92,
+      "dur": 1.08,
+      "key": "chore",
+      "say": "chore"
+    },
+    {
+      "i": 4,
+      "s": 4.92,
+      "e": 5.928,
+      "dur": 1.008,
+      "key": "bearing",
+      "say": "bearing"
+    },
+    {
+      "i": 5,
+      "s": 5.928,
+      "e": 7.056,
+      "dur": 1.128,
+      "key": "dominant",
+      "say": "dominant"
+    },
+    {
+      "i": 6,
+      "s": 7.056,
+      "e": 8.4,
+      "dur": 1.344,
+      "key": "bombards",
+      "say": "bombards"
+    },
+    {
+      "i": 7,
+      "s": 8.4,
+      "e": 9.504,
+      "dur": 1.104,
+      "key": "gullibly",
+      "say": "gullibly"
+    },
+    {
+      "i": 8,
+      "s": 9.504,
+      "e": 10.824,
+      "dur": 1.32,
+      "key": "self-image",
+      "say": "self-image"
+    },
+    {
+      "i": 9,
+      "s": 10.824,
+      "e": 12.144,
+      "dur": 1.32,
+      "key": "defeatist",
+      "say": "defeatist"
+    },
+    {
+      "i": 10,
+      "s": 12.144,
+      "e": 13.248,
+      "dur": 1.104,
+      "key": "pliable",
+      "say": "pliable"
+    },
+    {
+      "i": 11,
+      "s": 13.248,
+      "e": 14.4,
+      "dur": 1.152,
+      "key": "juncture",
+      "say": "juncture"
+    },
+    {
+      "i": 12,
+      "s": 14.4,
+      "e": 15.48,
+      "dur": 1.08,
+      "key": "tentative",
+      "say": "tentative"
+    },
+    {
+      "i": 13,
+      "s": 15.48,
+      "e": 16.752,
+      "dur": 1.272,
+      "key": "endorse",
+      "say": "endorse"
+    },
+    {
+      "i": 14,
+      "s": 16.752,
+      "e": 18.096,
+      "dur": 1.344,
+      "key": "preferences",
+      "say": "preferences"
+    },
+    {
+      "i": 15,
+      "s": 18.096,
+      "e": 19.272,
+      "dur": 1.176,
+      "key": "overlooked",
+      "say": "overlooked"
+    },
+    {
+      "i": 16,
+      "s": 19.272,
+      "e": 20.472,
+      "dur": 1.2,
+      "key": "in part",
+      "say": "in part"
+    },
+    {
+      "i": 17,
+      "s": 20.472,
+      "e": 22.176,
+      "dur": 1.704,
+      "key": "in a larger sense",
+      "say": "in a larger sense"
+    },
+    {
+      "i": 18,
+      "s": 22.176,
+      "e": 26.952,
+      "dur": 4.776,
+      "key": "budweiser / denver broncos / calvin klein / bruce springsteen",
+      "say": "Budweiser, Denver Broncos, Calvin Klein, Bruce Springsteen"
+    },
+    {
+      "i": 19,
+      "s": 26.952,
+      "e": 28.392,
+      "dur": 1.44,
+      "key": "species",
+      "say": "species"
+    },
+    {
+      "i": 20,
+      "s": 28.392,
+      "e": 29.688,
+      "dur": 1.296,
+      "key": "likewise",
+      "say": "likewise"
+    },
+    {
+      "i": 21,
+      "s": 29.688,
+      "e": 30.744,
+      "dur": 1.056,
+      "key": "odds",
+      "say": "odds"
+    },
+    {
+      "i": 22,
+      "s": 30.744,
+      "e": 32.208,
+      "dur": 1.464,
+      "key": "enthusiast",
+      "say": "enthusiast"
+    },
+    {
+      "i": 23,
+      "s": 32.208,
+      "e": 33.648,
+      "dur": 1.44,
+      "key": "in terms of",
+      "say": "in terms of"
+    },
+    {
+      "i": 24,
+      "s": 33.648,
+      "e": 34.776,
+      "dur": 1.128,
+      "key": "upbringing",
+      "say": "upbringing"
+    },
+    {
+      "i": 25,
+      "s": 34.776,
+      "e": 36.888,
+      "dur": 2.112,
+      "key": "istanbul / dubuque",
+      "say": "Istanbul, Dubuque"
+    },
+    {
+      "i": 26,
+      "s": 36.888,
+      "e": 38.04,
+      "dur": 1.152,
+      "key": "exerted",
+      "say": "exerted"
+    },
+    {
+      "i": 27,
+      "s": 38.04,
+      "e": 39.408,
+      "dur": 1.368,
+      "key": "commercials",
+      "say": "commercials"
+    },
+    {
+      "i": 28,
+      "s": 39.408,
+      "e": 41.856,
+      "dur": 2.448,
+      "key": "slogans / testimonials",
+      "say": "slogans, testimonials"
+    },
+    {
+      "i": 29,
+      "s": 41.856,
+      "e": 43.272,
+      "dur": 1.416,
+      "key": "impulsively",
+      "say": "impulsively"
+    },
+    {
+      "i": 30,
+      "s": 43.272,
+      "e": 44.496,
+      "dur": 1.224,
+      "key": "diminishing",
+      "say": "diminishing"
+    },
+    {
+      "i": 31,
+      "s": 44.496,
+      "e": 45.672,
+      "dur": 1.176,
+      "key": "rhythms",
+      "say": "rhythms"
+    },
+    {
+      "i": 32,
+      "s": 45.672,
+      "e": 48.144,
+      "dur": 2.472,
+      "key": "materialism / idealism",
+      "say": "materialism, idealism"
+    },
+    {
+      "i": 33,
+      "s": 48.144,
+      "e": 49.632,
+      "dur": 1.488,
+      "key": "capacities",
+      "say": "capacities"
+    },
+    {
+      "i": 34,
+      "s": 49.632,
+      "e": 50.736,
+      "dur": 1.104,
+      "key": "accurate",
+      "say": "accurate"
+    },
+    {
+      "i": 35,
+      "s": 50.736,
+      "e": 52.392,
+      "dur": 1.656,
+      "key": "not necessarily",
+      "say": "not necessarily"
+    },
+    {
+      "i": 36,
+      "s": 52.392,
+      "e": 53.616,
+      "dur": 1.224,
+      "key": "territory",
+      "say": "territory"
+    },
+    {
+      "i": 37,
+      "s": 53.616,
+      "e": 54.792,
+      "dur": 1.176,
+      "key": "exceed",
+      "say": "exceed"
+    },
+    {
+      "i": 38,
+      "s": 54.792,
+      "e": 56.352,
+      "dur": 1.56,
+      "key": "subconsciously",
+      "say": "subconsciously"
+    },
+    {
+      "i": 39,
+      "s": 56.352,
+      "e": 57.864,
+      "dur": 1.512,
+      "key": "self-hypnotism",
+      "say": "self-hypnotism"
+    },
+    {
+      "i": 40,
+      "s": 57.864,
+      "e": 59.232,
+      "dur": 1.368,
+      "key": "significant",
+      "say": "significant"
+    },
+    {
+      "i": 41,
+      "s": 59.232,
+      "e": 60.408,
+      "dur": 1.176,
+      "key": "sapling",
+      "say": "sapling"
+    },
+    {
+      "i": 42,
+      "s": 60.408,
+      "e": 61.968,
+      "dur": 1.56,
+      "key": "sophisticated",
+      "say": "sophisticated"
+    },
+    {
+      "i": 43,
+      "s": 61.968,
+      "e": 64.056,
+      "dur": 2.088,
+      "key": "verbal / analytically",
+      "say": "verbal, analytically"
+    },
+    {
+      "i": 44,
+      "s": 64.056,
+      "e": 65.136,
+      "dur": 1.08,
+      "key": "outlook",
+      "say": "outlook"
+    },
+    {
+      "i": 45,
+      "s": 65.136,
+      "e": 66.456,
+      "dur": 1.32,
+      "key": "inferior",
+      "say": "inferior"
+    },
+    {
+      "i": 46,
+      "s": 66.456,
+      "e": 67.992,
+      "dur": 1.536,
+      "key": "psychopathic",
+      "say": "psychopathic"
+    },
+    {
+      "i": 47,
+      "s": 67.992,
+      "e": 69.48,
+      "dur": 1.488,
+      "key": "self-directed",
+      "say": "self-directed"
+    },
+    {
+      "i": 48,
+      "s": 69.48,
+      "e": 70.872,
+      "dur": 1.392,
+      "key": "to what extent",
+      "say": "to what extent"
+    },
+    {
+      "i": 49,
+      "s": 70.872,
+      "e": 72.024,
+      "dur": 1.152,
+      "key": "channeled",
+      "say": "channeled"
+    },
+    {
+      "i": 50,
+      "s": 72.024,
+      "e": 73.272,
+      "dur": 1.248,
+      "key": "conditioned",
+      "say": "conditioned"
+    },
+    {
+      "i": 51,
+      "s": 73.272,
+      "e": 74.328,
+      "dur": 1.056,
+      "key": "drool",
+      "say": "drool"
+    },
+    {
+      "i": 52,
+      "s": 74.328,
+      "e": 75.504,
+      "dur": 1.176,
+      "key": "appealing",
+      "say": "appealing"
+    },
+    {
+      "i": 53,
+      "s": 75.504,
+      "e": 77.136,
+      "dur": 1.632,
+      "key": "slips of paper",
+      "say": "slips of paper"
+    },
+    {
+      "i": 54,
+      "s": 77.136,
+      "e": 80.736,
+      "dur": 3.6,
+      "key": "polygamy / creationism / anabolic steroids",
+      "say": "polygamy, creationism, anabolic steroids"
+    },
+    {
+      "i": 55,
+      "s": 80.736,
+      "e": 82.344,
+      "dur": 1.608,
+      "key": "rehabilitation",
+      "say": "rehabilitation"
+    },
+    {
+      "i": 56,
+      "s": 82.344,
+      "e": 83.496,
+      "dur": 1.152,
+      "key": "inmates",
+      "say": "inmates"
+    },
+    {
+      "i": 57,
+      "s": 83.496,
+      "e": 85.104,
+      "dur": 1.608,
+      "key": "circumstance",
+      "say": "circumstance"
+    },
+    {
+      "i": 58,
+      "s": 85.104,
+      "e": 86.544,
+      "dur": 1.44,
+      "key": "affiliation",
+      "say": "affiliation"
+    },
+    {
+      "i": 59,
+      "s": 86.544,
+      "e": 88.176,
+      "dur": 1.632,
+      "key": "testimonials",
+      "say": "testimonials"
+    },
+    {
+      "i": 60,
+      "s": 88.176,
+      "e": 89.64,
+      "dur": 1.464,
+      "key": "gratification",
+      "say": "gratification"
+    },
+    {
+      "i": 61,
+      "s": 89.64,
+      "e": 90.72,
+      "dur": 1.08,
+      "key": "stunted",
+      "say": "stunted"
+    },
+    {
+      "i": 62,
+      "s": 90.72,
+      "e": 92.184,
+      "dur": 1.464,
+      "key": "adolescence",
+      "say": "adolescence"
+    },
+    {
+      "i": 63,
+      "s": 92.184,
+      "e": 93.48,
+      "dur": 1.296,
+      "key": "endorsing",
+      "say": "endorsing"
+    }
+  ]
+}

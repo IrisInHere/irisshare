@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="友间自持 · Among Friends, On Our Own Terms">
+<meta property="og:description" content="真实地活，如实地讲，掌握选择。在朋友之间分享持续成长的历程，把选择权留给自己。">
+<meta property="og:url" content="https://irisinhere.github.io/irisshare/">
+<meta property="og:image" content="https://irisinhere.github.io/irisshare/assets/img/og-cover-v3.png">
+<title>友间自持 · Among Friends, On Our Own Terms</title>
+<script>try{const t=localStorage.getItem('irisshare-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261206a">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="index.html">友间自持<small>Among Friends, On Our Own Terms</small></a>
+  <nav class="nav">
+    <a href="index.html" class="active">首页</a>
+    <a href="reading.html">英文阅读</a>
+    <a href="notes.html">阅读笔记</a>
+    <a href="ai-finance.html">AI财务</a>
+    <a href="links.html">常用网站</a>
+    <a href="about.html">关于</a>
+  </nav>
+  <div class="tools">
+    <button class="icon-btn" id="themeToggle" title="切换深色 / 浅色">☾</button>
+  </div>
+</div></header>
+
+<main>
+  <!-- ① Hero -->
+  <section class="hm-hero wrap">
+    <div class="hm-kicker">Among Friends, On Our Own Terms</div>
+    <h1>友间自持</h1>
+    <p class="hm-tagline">真实地活，如实地讲，掌握选择。</p>
+    <p class="hm-intro">在朋友之间分享持续成长的历程——成功、失败、挫折和犹豫，都算真实的体验。而选择权和主动权，始终留在自己手里。</p>
+    <div class="hm-actions">
+      <a class="btn primary" href="reading.html">开始阅读</a>
+      <a class="btn" href="notes.html">看读书笔记</a>
+    </div>
+    <div class="hm-facts">
+      <div class="hm-fact"><span class="k">在读</span><span class="v">Beyond Feelings</span></div>
+      <div class="hm-fact"><span class="k">讲义</span><span class="v" id="hmFactLessons">—</span></div>
+      <div class="hm-fact"><span class="k">笔记</span><span class="v" id="hmFactNotes">—</span></div>
+      <div class="hm-fact"><span class="k">节奏</span><span class="v">不定时</span></div>
+    </div>
+  </section>
+
+  <!-- ② 正在读 -->
+  <section class="hm-section wrap">
+    <div class="hm-sec-head"><h2>正在读</h2><a href="reading.html">全部章节 →</a></div>
+    <div class="hm-reading">
+      <div class="hm-rd-main">
+        <div class="hm-rd-kicker">Current Book · English Original Reading</div>
+        <h3>Beyond Feelings <small>A Guide to Critical Thinking · Vincent Ruggiero</small></h3>
+        <p class="hm-rd-chapter" id="hmChapter">加载中…</p>
+        <div class="hm-bar"><i id="hmBar"></i></div>
+        <p class="hm-bar-meta" id="hmBarMeta">加载中…</p>
+      </div>
+      <a class="btn primary" id="hmContinue" href="reading.html">继续阅读 →</a>
+    </div>
+  </section>
+
+  <!-- ③ 模块目录卡 -->
+  <section class="hm-section wrap">
+    <div class="hm-sec-head"><h2>目录</h2></div>
+    <div class="hm-cards">
+      <a class="hm-card feature" href="reading.html">
+        <span class="hm-card-kicker">01 · 主打</span>
+        <h3>英文阅读</h3>
+        <p>英文原版精读讲义，逐句人声发音跟读。点一句播一句，点加粗词听美音。</p>
+        <div class="hm-card-foot" id="hmCardReading">加载中…</div>
+      </a>
+      <a class="hm-card" href="notes.html">
+        <span class="hm-card-kicker">02</span>
+        <h3>阅读笔记</h3>
+        <p>读过的书，内化成自己的话。按主题检索，完整公开。</p>
+        <div class="hm-card-foot" id="hmCardNotes">加载中…</div>
+      </a>
+      <a class="hm-card quiet" href="ai-finance.html">
+        <span class="hm-card-kicker">03</span>
+        <h3>AI 财务</h3>
+        <p>一次把 AI 用进工作流的实践记录。</p>
+        <div class="hm-card-foot" id="hmCardAI">加载中…</div>
+      </a>
+      <a class="hm-card" href="links.html">
+        <span class="hm-card-kicker">04</span>
+        <h3>常用网站</h3>
+        <p>按用途分好类的网址索引。点一下直接打开，不用再翻收藏夹。</p>
+        <div class="hm-card-foot" id="hmCardLinks">加载中…</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ④ 最新更新 -->
+  <section class="hm-section wrap">
+    <div class="hm-sec-head"><h2>最新更新</h2><span class="hm-sec-note">按日期，跨模块自动汇总</span></div>
+    <div class="hm-journal" id="hmJournal"><div class="empty">加载中…</div></div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="inner">
+  <span>© 2026 友间自持</span>
+  <span>真实地活，如实地讲，掌握选择 · <a href="about.html">关于</a></span>
+</div></footer>
+<script src="assets/js/site.js?v=20261206a"></script>
+<script src="assets/js/home.js?v=20261206a"></script>
+</body></html>

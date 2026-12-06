@@ -1,0 +1,139 @@
+{
+  "book": "Beyond Feelings: A Guide to Critical Thinking",
+  "lesson": "Introduction",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "audio": "audio/Introduction.mp3",
+  "duration": 140.016,
+  "note": "s=本句起点, e=本句终点; 播完在 e 处暂停, 不自动跳下一句; 单句循环只循环 [s,e]",
+  "sentences": [
+    {
+      "i": 0,
+      "s": 0.0,
+      "e": 4.464,
+      "dur": 4.464,
+      "en": "Beyond Feelings is designed to introduce you to the subject of critical thinking.",
+      "zh": "《超越感觉》这本书，是为了把你领进「批判性思维」这门课。"
+    },
+    {
+      "i": 1,
+      "s": 4.464,
+      "e": 10.368,
+      "dur": 5.904,
+      "en": "The subject is undoubtedly new to you because it is not taught in most elementary and secondary schools.",
+      "zh": "这门课对你多半是全新的，因为大多数中小学都不教。"
+    },
+    {
+      "i": 2,
+      "s": 10.368,
+      "e": 14.616,
+      "dur": 4.248,
+      "en": "In fact, until fairly recently it was not taught in most colleges.",
+      "zh": "事实上，直到不算太久之前，多数大学也不教。"
+    },
+    {
+      "i": 3,
+      "s": 14.616,
+      "e": 23.592,
+      "dur": 8.976,
+      "en": "During the 1960s and much of the 1970s the emphasis was more on subjectivity than on objectivity, more on feeling than on thought.",
+      "zh": "上世纪六七十年代，重心更多放在「主观感受」而非「客观事实」上，放在感觉而非思考上。"
+    },
+    {
+      "i": 4,
+      "s": 23.592,
+      "e": 41.568,
+      "dur": 17.976,
+      "en": "Over the past ten years, however, a number of studies of America's schools have criticized the neglect of critical thinking, and a growing number of educators and leaders in business, industry, and the professions have urged the development of new courses and teaching materials to overcome that neglect.",
+      "zh": "然而近十年来，多项针对美国学校的研究批评了这种对批判性思维的长期忽视；越来越多的教育者，以及工商界与各行业的领导者，呼吁开发新的课程与教材来补上这个缺口。"
+    },
+    {
+      "i": 5,
+      "s": 41.568,
+      "e": 50.208,
+      "dur": 8.64,
+      "en": "It is no exaggeration to say that critical thinking is one of the most important subjects you will study in college regardless of your academic major.",
+      "zh": "毫不夸张地说，无论你主修什么，批判性思维都是大学里最重要的科目之一。"
+    },
+    {
+      "i": 6,
+      "s": 50.208,
+      "e": 61.608,
+      "dur": 11.4,
+      "en": "The quality of your schoolwork, your efforts in your career, your contributions to community life, and your conduct of personal affairs will all depend on your ability to solve problems and make decisions.",
+      "zh": "你的学业质量、职业上的投入、对公共生活的贡献、以及私人事务的处理，全都取决于你解决问题和做决定的能力。"
+    },
+    {
+      "i": 7,
+      "s": 61.608,
+      "e": 63.912,
+      "dur": 2.304,
+      "en": "The book has four main sections.",
+      "zh": "全书分为四个主要部分。"
+    },
+    {
+      "i": 8,
+      "s": 63.912,
+      "e": 76.968,
+      "dur": 13.056,
+      "en": "The first, \"The Context,\" will help you to understand such important concepts as individuality, thinking, truth, knowledge, and opinion and to overcome attitudes and ideas that obstruct critical thinking.",
+      "zh": "第一部分「语境」帮你理解个体性、思考、真理、知识、意见这几个重要概念，并卸掉那些妨碍批判性思维的观念与想法。"
+    },
+    {
+      "i": 9,
+      "s": 76.968,
+      "e": 87.456,
+      "dur": 10.488,
+      "en": "The second section, \"The Problems,\" will teach you to recognize and avoid nine common errors that often occur, singly or in combination, during the thinking process.",
+      "zh": "第二部分「问题」教你识别并避开思考过程中九种常见的错误——它们常单独出现，也常结伴出现。"
+    },
+    {
+      "i": 10,
+      "s": 87.456,
+      "e": 94.104,
+      "dur": 6.648,
+      "en": "The third section, \"A Strategy,\" will help you acquire the various skills used in addressing problems and issues.",
+      "zh": "第三部分「策略」帮你习得处理问题与议题所需的各种技能。"
+    },
+    {
+      "i": 11,
+      "s": 94.104,
+      "e": 110.472,
+      "dur": 16.368,
+      "en": "This section includes tips on identifying and overcoming your personal intellectual weaknesses, as well as techniques for becoming more observant, clarifying issues and conducting inquiry, interpreting evidence, analyzing other people's views, and making sound judgments.",
+      "zh": "这一部分既给出识别并克服自身思维短板的建议，也提供一整套方法：更敏锐地观察、澄清问题、展开查证、解读证据、分析他人观点、下稳妥的判断。"
+    },
+    {
+      "i": 12,
+      "s": 110.472,
+      "e": 117.792,
+      "dur": 7.32,
+      "en": "At the end of each chapter you will find a number of applications to challenge your critical thinking and provide exercise for your skills.",
+      "zh": "每章末尾都配有若干练习，用来挑战你的批判性思维、练你的技能。"
+    },
+    {
+      "i": 13,
+      "s": 117.792,
+      "e": 122.232,
+      "dur": 4.44,
+      "en": "These applications cover problems and issues both timely and timeless.",
+      "zh": "这些练习既涵盖当下议题，也涵盖恒久不变的问题。"
+    },
+    {
+      "i": 14,
+      "s": 122.232,
+      "e": 131.4,
+      "dur": 9.168,
+      "en": "The fourth section of the book, \"Some Contemporary Issues,\" presents additional important issues that continue to occupy the attention of the best thinkers of our time.",
+      "zh": "第四部分「若干当代议题」补充了当代最优秀的思考者仍在持续关注的重要议题。"
+    },
+    {
+      "i": 15,
+      "s": 131.4,
+      "e": 140.016,
+      "dur": 8.616,
+      "en": "In brief, Beyond Feelings is designed to help you acquire the intellectual skills necessary to solve the exciting problems of today and tomorrow.",
+      "zh": "简而言之，《超越感觉》旨在帮你习得必要的思维技能，去解决今天与明天那些令人兴奋的问题。"
+    }
+  ]
+}

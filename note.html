@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="友间自持 · 笔记">
+<meta property="og:description" content="真实地活，如实地讲，掌握选择。读过的书与走过的路。">
+<meta property="og:url" content="https://irisinhere.github.io/irisshare/note.html">
+<meta property="og:image" content="https://irisinhere.github.io/irisshare/assets/img/og-cover-v3.png">
+<title>友间自持 · 笔记</title>
+<script>try{const t=localStorage.getItem('irisshare-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>
+/* 详情页入口统一规范化：折叠重复目录（reading/reading/…）、解码、去反斜杠。
+ * 必须早于所有外部 JS——reading.js 直接从 location.search 取 file。
+ * 修正后用 replaceState 改回址栏，旧链接 / 旧书签 / 拼错的入口都能正常打开。 */
+(function(){
+  var raw=new URLSearchParams(location.search).get('file');
+  if(!raw) return;
+  var f=String(raw).trim();
+  try{ f=decodeURIComponent(f); }catch(e){}
+  f=f.replace(/\\/g,'/').replace(/^\/+/,'');
+  var parts=f.split('/').filter(function(x){ return x && x!=='.'; });
+  for(var i=1;i<parts.length;i++){ if(parts[i]===parts[i-1]){ parts.splice(i,1); i--; } }
+  f=parts.join('/');
+  if(f.indexOf('..')>=0){ window.__noteFile='__invalid__'; return; }
+  window.__noteFile=f;
+  if(f!==raw){
+    try{
+      var u=new URL(location.href); u.searchParams.set('file',f);
+      history.replaceState(null,'',u.pathname+u.search+u.hash);
+    }catch(e){}
+  }
+})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261206a">
+<link rel="stylesheet" href="assets/css/iris-note.css?v=20261206a">
+<link rel="stylesheet" href="assets/css/reading.css?v=20261206a">
+<link rel="stylesheet" href="assets/js/lib/katex/katex.min.css">
+<link id="hljs-theme" rel="stylesheet" href="assets/css/hljs-light.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="index.html">友间自持<small>Among Friends, On Our Own Terms</small></a>
+  <nav class="nav">
+    <a href="index.html">首页</a>
+    <a href="reading.html">英文阅读</a>
+    <a href="notes.html">阅读笔记</a>
+    <a href="ai-finance.html">AI财务</a>
+    <a href="links.html">常用网站</a>
+    <a href="about.html">关于</a>
+  </nav>
+  <div class="tools">
+    <button class="icon-btn" id="themeToggle" title="切换深色 / 浅色">☾</button>
+  </div>
+</div></header>
+
+<main class="reader">
+  <div class="toc-drawer" id="tocDrawer">
+    <aside id="toc"></aside>
+    <div class="toc-tools">
+      <span class="toc-tools-label">字号</span>
+      <div class="grp">
+        <button id="fontDec" title="缩小字号">A−</button>
+        <span class="lbl" id="fontLabel">18px</span>
+        <button id="fontInc" title="放大字号">A+</button>
+        <button id="fontReset" title="恢复默认">重置</button>
+      </div>
+    </div>
+    <button class="toc-fab" id="tocFab" aria-expanded="false" aria-label="展开 / 收起目录" title="展开 / 收起目录">
+      <svg class="toc-fab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 5 L15 12 L9 19"/>
+        <path d="M15 5 L21 12 L15 19"/>
+      </svg>
+    </button>
+  </div>
+  <div class="note-col">
+    <div class="note-meta" id="noteMeta" style="display:none"></div>
+    <article class="note-content" id="noteBody"><p style="color:var(--text-soft)">加载中…</p></article>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="inner">
+  <span>© 2026 友间自持</span>
+  <span>真实地活，如实地讲，掌握选择 · <a href="about.html">关于</a></span>
+</div></footer>
+<script src="assets/js/lib/marked.umd.js"></script>
+<script src="assets/js/lib/katex/katex.min.js"></script>
+<script src="assets/js/lib/highlight.min.js"></script>
+<script src="assets/js/content.js?v=20261206a"></script>
+<script src="assets/js/md-render.js?v=20261206a"></script>
+<script src="assets/js/site.js?v=20261206a"></script>
+<script src="assets/js/reading.js?v=20261206a"></script>
+<script>
+  var noteFile=window.__noteFile||new URLSearchParams(location.search).get('file');
+  if(noteFile && /^(reading|notes|ai-finance)\//.test(noteFile) && window.renderNote) renderNote(noteFile);
+  else document.getElementById('noteBody').innerHTML='<p style="color:var(--em)">'+(noteFile?'不支持的笔记路径。':'未指定笔记文件。')+'</p>';
+</script>
+</body></html>

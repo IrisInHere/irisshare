@@ -1,0 +1,354 @@
+{
+  "lesson": "Introduction",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "audio": "audio/Introduction.words.mp3",
+  "duration": 59.016,
+  "note": "key=页面加粗词归一化文本, say=实际朗读文本; 点击词条跳到 s 播放, e 处暂停",
+  "items": [
+    {
+      "i": 0,
+      "s": 0.0,
+      "e": 1.08,
+      "dur": 1.08,
+      "key": "critical",
+      "say": "critical"
+    },
+    {
+      "i": 1,
+      "s": 1.08,
+      "e": 2.4,
+      "dur": 1.32,
+      "key": "undoubtedly",
+      "say": "undoubtedly"
+    },
+    {
+      "i": 2,
+      "s": 2.4,
+      "e": 3.72,
+      "dur": 1.32,
+      "key": "emphasis",
+      "say": "emphasis"
+    },
+    {
+      "i": 3,
+      "s": 3.72,
+      "e": 5.256,
+      "dur": 1.536,
+      "key": "subjectivity",
+      "say": "subjectivity"
+    },
+    {
+      "i": 4,
+      "s": 5.256,
+      "e": 6.744,
+      "dur": 1.488,
+      "key": "objectivity",
+      "say": "objectivity"
+    },
+    {
+      "i": 5,
+      "s": 6.744,
+      "e": 7.92,
+      "dur": 1.176,
+      "key": "neglect",
+      "say": "neglect"
+    },
+    {
+      "i": 6,
+      "s": 7.92,
+      "e": 9.456,
+      "dur": 1.536,
+      "key": "exaggeration",
+      "say": "exaggeration"
+    },
+    {
+      "i": 7,
+      "s": 9.456,
+      "e": 10.92,
+      "dur": 1.464,
+      "key": "regardless of",
+      "say": "regardless of"
+    },
+    {
+      "i": 8,
+      "s": 10.92,
+      "e": 12.192,
+      "dur": 1.272,
+      "key": "obstruct",
+      "say": "obstruct"
+    },
+    {
+      "i": 9,
+      "s": 12.192,
+      "e": 14.328,
+      "dur": 2.136,
+      "key": "singly / in combination",
+      "say": "singly, in combination"
+    },
+    {
+      "i": 10,
+      "s": 14.328,
+      "e": 15.552,
+      "dur": 1.224,
+      "key": "acquire",
+      "say": "acquire"
+    },
+    {
+      "i": 11,
+      "s": 15.552,
+      "e": 16.776,
+      "dur": 1.224,
+      "key": "evidence",
+      "say": "evidence"
+    },
+    {
+      "i": 12,
+      "s": 16.776,
+      "e": 17.856,
+      "dur": 1.08,
+      "key": "sound",
+      "say": "sound"
+    },
+    {
+      "i": 13,
+      "s": 17.856,
+      "e": 19.08,
+      "dur": 1.224,
+      "key": "in brief",
+      "say": "in brief"
+    },
+    {
+      "i": 14,
+      "s": 19.08,
+      "e": 20.616,
+      "dur": 1.536,
+      "key": "be designed to do",
+      "say": "be designed to do"
+    },
+    {
+      "i": 15,
+      "s": 20.616,
+      "e": 23.28,
+      "dur": 2.664,
+      "key": "elementary / secondary school",
+      "say": "elementary, secondary school"
+    },
+    {
+      "i": 16,
+      "s": 23.28,
+      "e": 24.36,
+      "dur": 1.08,
+      "key": "fairly",
+      "say": "fairly"
+    },
+    {
+      "i": 17,
+      "s": 24.36,
+      "e": 25.416,
+      "dur": 1.056,
+      "key": "urge",
+      "say": "urge"
+    },
+    {
+      "i": 18,
+      "s": 25.416,
+      "e": 26.664,
+      "dur": 1.248,
+      "key": "overcome",
+      "say": "overcome"
+    },
+    {
+      "i": 19,
+      "s": 26.664,
+      "e": 27.792,
+      "dur": 1.128,
+      "key": "major",
+      "say": "major"
+    },
+    {
+      "i": 20,
+      "s": 27.792,
+      "e": 29.016,
+      "dur": 1.224,
+      "key": "conduct",
+      "say": "conduct"
+    },
+    {
+      "i": 21,
+      "s": 29.016,
+      "e": 30.192,
+      "dur": 1.176,
+      "key": "such … as …",
+      "say": "such as"
+    },
+    {
+      "i": 22,
+      "s": 30.192,
+      "e": 31.416,
+      "dur": 1.224,
+      "key": "concept",
+      "say": "concept"
+    },
+    {
+      "i": 23,
+      "s": 31.416,
+      "e": 33.096,
+      "dur": 1.68,
+      "key": "individuality",
+      "say": "individuality"
+    },
+    {
+      "i": 24,
+      "s": 33.096,
+      "e": 34.368,
+      "dur": 1.272,
+      "key": "address",
+      "say": "address"
+    },
+    {
+      "i": 25,
+      "s": 34.368,
+      "e": 35.664,
+      "dur": 1.296,
+      "key": "intellectual",
+      "say": "intellectual"
+    },
+    {
+      "i": 26,
+      "s": 35.664,
+      "e": 36.888,
+      "dur": 1.224,
+      "key": "observant",
+      "say": "observant"
+    },
+    {
+      "i": 27,
+      "s": 36.888,
+      "e": 38.112,
+      "dur": 1.224,
+      "key": "inquiry",
+      "say": "inquiry"
+    },
+    {
+      "i": 28,
+      "s": 38.112,
+      "e": 39.48,
+      "dur": 1.368,
+      "key": "application",
+      "say": "application"
+    },
+    {
+      "i": 29,
+      "s": 39.48,
+      "e": 41.352,
+      "dur": 1.872,
+      "key": "timely and timeless",
+      "say": "timely and timeless"
+    },
+    {
+      "i": 30,
+      "s": 41.352,
+      "e": 43.464,
+      "dur": 2.112,
+      "key": "occupy the attention of",
+      "say": "occupy the attention of"
+    },
+    {
+      "i": 31,
+      "s": 43.464,
+      "e": 44.808,
+      "dur": 1.344,
+      "key": "introduce",
+      "say": "introduce"
+    },
+    {
+      "i": 32,
+      "s": 44.808,
+      "e": 46.224,
+      "dur": 1.416,
+      "key": "critical thinking",
+      "say": "critical thinking"
+    },
+    {
+      "i": 33,
+      "s": 46.224,
+      "e": 47.52,
+      "dur": 1.296,
+      "key": "elementary",
+      "say": "elementary"
+    },
+    {
+      "i": 34,
+      "s": 47.52,
+      "e": 48.864,
+      "dur": 1.344,
+      "key": "secondary",
+      "say": "secondary"
+    },
+    {
+      "i": 35,
+      "s": 48.864,
+      "e": 49.872,
+      "dur": 1.008,
+      "key": "urged",
+      "say": "urged"
+    },
+    {
+      "i": 36,
+      "s": 49.872,
+      "e": 51.264,
+      "dur": 1.392,
+      "key": "concepts",
+      "say": "concepts"
+    },
+    {
+      "i": 37,
+      "s": 51.264,
+      "e": 52.416,
+      "dur": 1.152,
+      "key": "singly",
+      "say": "singly"
+    },
+    {
+      "i": 38,
+      "s": 52.416,
+      "e": 53.904,
+      "dur": 1.488,
+      "key": "in combination",
+      "say": "in combination"
+    },
+    {
+      "i": 39,
+      "s": 53.904,
+      "e": 55.128,
+      "dur": 1.224,
+      "key": "addressing",
+      "say": "addressing"
+    },
+    {
+      "i": 40,
+      "s": 55.128,
+      "e": 56.664,
+      "dur": 1.536,
+      "key": "applications",
+      "say": "applications"
+    },
+    {
+      "i": 41,
+      "s": 56.664,
+      "e": 57.768,
+      "dur": 1.104,
+      "key": "timely",
+      "say": "timely"
+    },
+    {
+      "i": 42,
+      "s": 57.768,
+      "e": 59.016,
+      "dur": 1.248,
+      "key": "timeless",
+      "say": "timeless"
+    }
+  ]
+}
