@@ -1,11 +1,14 @@
-/* reading.js — 英文讲义阅读页增强 v3（2026-12-04）
+/* reading.js — 英文讲义阅读页增强 v3（2026-12-08）
  * 1) [s.N] 段落 → 逐句可点；旧版词卡区已废除，无 #flashcards 依赖
  * 2) 逐句人声：点哪句播哪句，**播完在本句末暂停，不自动跳下一句**；
- *    单句循环只循环 [s,e]；音频不含任何留白，靠精确定时器在 e 处停住
+ *    每句末尾 1.0s 静音（eVoice=语音终点，e=含静音的区间终点）；
+ *    单句循环只循环 [s,e]，因此循环也带这 1 秒空白
  * 3) 词条发音：词汇预热块 / 难词表 / 正文加粗英文词 → 点即播美音真人发音
  * 4) 节间导航、滚动断点（v2 key）、读完标记、录音回放对比
  * 仅在 URL 含 reading/ 时激活；普通笔记零影响。 */
 (function(){
+  var VER='20261208a';
+  function bust(u){ return u+(u.indexOf('?')>=0?'&':'?')+'v='+VER; }
   var LS_LAST='irisshare-reading-v2-last';
   var LS_DONE='irisshare-reading-v2-done';
   var params=new URLSearchParams(location.search);
@@ -67,7 +70,7 @@
     if(meta && meta.parentNode) meta.parentNode.insertBefore(nav, meta.nextSibling);
     else if(col) col.insertBefore(nav, col.firstChild);
 
-    fetch('reading/manifest.json').then(function(r){return r.json();}).then(function(list){
+    fetch(bust('reading/manifest.json')).then(function(r){return r.json();}).then(function(list){
       var idx=-1;
       for(var i=0;i<list.length;i++){ if('reading/'+list[i].file===file){ idx=i; break; } }
       var prev=document.getElementById('rdgPrev'), next=document.getElementById('rdgNext');
@@ -82,18 +85,18 @@
   /* ---------- 载入句子时间轴 + 词条发音索引 ---------- */
   function loadAudio(box){
     var short=file.replace(/^reading\//,'');
-    fetch('reading/manifest.json').then(function(r){return r.json();}).then(function(list){
+    fetch(bust('reading/manifest.json')).then(function(r){return r.json();}).then(function(list){
       var m=null;
       list.forEach(function(x){ if(x.file===short) m=x; });
       if(!m) return null;
       var jobs=[];
       if(m.audio) jobs.push(
-        fetch('reading/'+m.audio).then(function(r){return r.json();}).then(function(cfg){
+        fetch(bust('reading/'+m.audio)).then(function(r){return r.json();}).then(function(cfg){
           if(cfg && cfg.sentences && cfg.sentences.length){ st.cfg=cfg; buildDock(cfg); }
         })
       );
       if(m.word_audio) jobs.push(
-        fetch('reading/'+m.word_audio).then(function(r){return r.json();}).then(function(cfg){
+        fetch(bust('reading/'+m.word_audio)).then(function(r){return r.json();}).then(function(cfg){
           if(cfg && cfg.items && cfg.items.length){ st.wordCfg=cfg; setupWords(cfg,box); }
         })
       );
@@ -103,7 +106,7 @@
 
   /* ---------- 词条点击发音（独立 audio，不占句子播放位置）---------- */
   function setupWords(cfg, box){
-    var a=new Audio('reading/'+cfg.audio);
+    var a=new Audio(bust('reading/'+cfg.audio));
     a.preload='metadata';
     st.wordAudio=a;
     var map={};
@@ -152,7 +155,7 @@
   function buildDock(cfg){
     var a=document.createElement('audio');
     a.preload='metadata';
-    a.src='reading/'+cfg.audio;
+    a.src=bust('reading/'+cfg.audio);
     st.audio=a;
 
     var dock=document.createElement('div');
@@ -179,7 +182,7 @@
       + '   <button type="button" id="shPlayRec" disabled>回放我的</button>'
       + '   <span class="sh-status" id="shStatus">点加粗词可听美音发音；戴耳机效果最好，录音只存本机。</span>'
       + ' </div>'
-      + ' <div class="sh-hint">点一句播一句，播完自动停住，不会跳下一句。卡住的点「单句循环」。快捷键：空格 播放/暂停，← → 切句。</div>'
+      + ' <div class="sh-hint">点一句播一句，播完自动停住，不会跳下一句；每句末尾留 1 秒空白跟读。卡住的点「单句循环」。快捷键：空格 播放/暂停，← → 切句。</div>'
       +'</div>';
     document.body.appendChild(dock);
 
