@@ -1,13 +1,15 @@
-/* reading.js — 英文讲义阅读页增强 v3（2026-12-08）
+/* reading.js — 英文讲义阅读页增强 v3（2026-12-09）
  * 1) [s.N] 段落 → 逐句可点；旧版词卡区已废除，无 #flashcards 依赖
  * 2) 逐句人声：点哪句播哪句，**播完在本句末暂停，不自动跳下一句**；
- *    每句末尾 1.0s 静音（eVoice=语音终点，e=含静音的区间终点）；
+ *    音频已裁掉 TTS 自带首尾静音，句末空白精确 1.0s；
+ *    暂停以 audio.currentTime 为准（墙钟定时器只做粗调度），
+ *    避免起播/seek 的异步延迟把句子提前切断；
  *    单句循环只循环 [s,e]，因此循环也带这 1 秒空白
  * 3) 词条发音：词汇预热块 / 难词表 / 正文加粗英文词 → 点即播美音真人发音
  * 4) 节间导航、滚动断点（v2 key）、读完标记、录音回放对比
  * 仅在 URL 含 reading/ 时激活；普通笔记零影响。 */
 (function(){
-  var VER='20261208a';
+  var VER='20261209a';
   function bust(u){ return u+(u.indexOf('?')>=0?'&':'?')+'v='+VER; }
   var LS_LAST='irisshare-reading-v2-last';
   var LS_DONE='irisshare-reading-v2-done';
@@ -19,6 +21,7 @@
   var st={
     i:0, loop:false, rate:1.0, follow:true,
     cfg:null, spans:[], audio:null, finished:false, endTimer:null,
+    pending:null, endRetries:0,
     wordCfg:null, wordAudio:null, wordMap:null, wordItem:null, wTimer:null,
     rec:null, chunks:[], recUrl:null, recording:false
   };
@@ -57,7 +60,10 @@
       p.className='snt-p';
       p.title='点这句播放（播完停住）';
       st.spans[i]=p.querySelector('.snt');
-      p.addEventListener('click',function(){ if(st.audio) playSentence(i,true); });
+      p.addEventListener('click',function(){
+        if(st.audio) playSentence(i,true);
+        else st.pending=i;               // 音频对象还没建好，排队等就绪后补播
+      });
     });
   }
 
@@ -157,6 +163,10 @@
     a.preload='metadata';
     a.src=bust('reading/'+cfg.audio);
     st.audio=a;
+    if(st.pending!=null){
+      var q=st.pending; st.pending=null;
+      setTimeout(function(){ playSentence(q,true); },0);   // 补播页面刚渲染时的点击
+    }
 
     var dock=document.createElement('div');
     dock.className='sh-dock';
@@ -311,7 +321,7 @@
     setActive();
   }
 
-  /* ---------- 精确定时：在本句 e 处停住 ---------- */
+  /* ---------- 精确定时：墙钟定时器粗调度，atEnd 按 currentTime 校正到 e ---------- */
   function scheduleEnd(){
     clearTimeout(st.endTimer);
     if(!st.cfg || !st.audio || st.audio.paused) return;
@@ -327,6 +337,14 @@
     var t=cfg.sentences[st.i];
     if(!t) return;
     clearTimeout(st.endTimer);
+    // setTimeout 走墙钟，而音频起播/seek 有异步延迟：定时器常比媒体时间早到 0.2s。
+    // 以真实 currentTime 校准，未到 e 就续等，绝不在句子中途暂停。
+    if(!a.paused && a.currentTime < t.e-0.03 && ++st.endRetries<=40){
+      var remain=(t.e-a.currentTime)/Math.max(0.1,a.playbackRate||1)*1000;
+      st.endTimer=setTimeout(atEnd,Math.max(16,remain));
+      return;
+    }
+    st.endRetries=0;
     if(st.loop){
       try{ a.currentTime=t.s; }catch(e){}
       scheduleEnd();
@@ -347,6 +365,7 @@
     if(!t) return;
     st.i=i;
     st.finished=false;
+    st.endRetries=0;
     clearTimeout(st.endTimer);
     st.audio.playbackRate=st.rate;
     try{ st.audio.currentTime=t.s; }catch(e){}
