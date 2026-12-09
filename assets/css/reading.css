@@ -133,6 +133,20 @@ li .w-playable::after{content:'♪'; margin-left:3px; font-size:.74em; color:var
   flex:0 0 auto; padding:6px 12px; border-radius:8px; border:1px solid var(--border);
   background:var(--surface-2); color:var(--text); font-size:.8rem; font-family:var(--sans); cursor:pointer;
 }
+/* 全文播放：放在顶栏，不展开面板也能一键连播；开启态与循环按钮同款蓝底白字 */
+.sh-all{
+  flex:0 0 auto; padding:7px 13px; border-radius:999px; border:1px solid var(--border-strong);
+  background:var(--surface-2); color:var(--text); font-size:.82rem;
+  font-family:var(--sans); cursor:pointer; white-space:nowrap;
+}
+.sh-all:hover{border-color:var(--primary); color:var(--primary);}
+.sh-all.on,.sh-all.on:hover{
+  background:var(--primary); border-color:var(--primary); color:#fff; font-weight:600;
+}
+[data-theme="dark"] .sh-all.on,
+[data-theme="dark"] .sh-all.on:hover{
+  background:#2861a6; border-color:#2861a6; color:#fff;
+}
 .sh-panel{display:none; max-width:860px; margin:0 auto; padding:0 16px 14px;}
 .sh-dock.open .sh-panel{display:block;}
 
@@ -173,7 +187,8 @@ li .w-playable::after{content:'♪'; margin-left:3px; font-size:.74em; color:var
 @media (max-width:560px){
   .rdg-hero{padding:20px 18px;}
   .rdg-hero h1{font-size:1.4rem;}
-  .sh-bar{padding:9px 12px; gap:8px;}
+  .sh-bar{padding:9px 12px; gap:8px; flex-wrap:wrap;}
+  .sh-all{padding:6px 10px; font-size:.78rem;}
   .sh-cur{display:none;}
   .sh-panel{padding:0 12px 12px;}
   .sh-ctl button,.sh-rec button{font-size:.78rem; padding:8px 6px;}

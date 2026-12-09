@@ -1,15 +1,18 @@
-/* reading.js — 英文讲义阅读页增强 v3（2026-12-09）
+/* reading.js — 英文讲义阅读页增强 v3（2026-12-10）
  * 1) [s.N] 段落 → 逐句可点；旧版词卡区已废除，无 #flashcards 依赖
  * 2) 逐句人声：点哪句播哪句，**播完在本句末暂停，不自动跳下一句**；
  *    音频已裁掉 TTS 自带首尾静音，句末空白精确 1.0s；
  *    暂停以 audio.currentTime 为准（墙钟定时器只做粗调度），
  *    避免起播/seek 的异步延迟把句子提前切断；
  *    单句循环只循环 [s,e]，因此循环也带这 1 秒空白
- * 3) 词条发音：词汇预热块 / 难词表 / 正文加粗英文词 → 点即播美音真人发音
- * 4) 节间导航、滚动断点（v2 key）、读完标记、录音回放对比
+ * 3) 全文播放（st.cont）：从当前句连续听到本节末，**不逐句 seek**——
+ *    音频自然往后走，atEnd 只切换句索引/高亮/面板，不 pause；
+ *    句间 1 秒空白原样保留，暂停点误差问题不重新引入
+ * 4) 词条发音：词汇预热块 / 难词表 / 正文加粗英文词 → 点即播美音真人发音
+ * 5) 节间导航、滚动断点（v2 key）、读完标记、录音回放对比
  * 仅在 URL 含 reading/ 时激活；普通笔记零影响。 */
 (function(){
-  var VER='20261209a';
+  var VER='20261210a';
   function bust(u){ return u+(u.indexOf('?')>=0?'&':'?')+'v='+VER; }
   var LS_LAST='irisshare-reading-v2-last';
   var LS_DONE='irisshare-reading-v2-done';
@@ -19,12 +22,39 @@
   document.body.classList.add('reading-note');
 
   var st={
-    i:0, loop:false, rate:1.0, follow:true,
+    i:0, loop:false, cont:false, rate:1.0, follow:true,
     cfg:null, spans:[], audio:null, finished:false, endTimer:null,
     pending:null, endRetries:0,
     wordCfg:null, wordAudio:null, wordMap:null, wordItem:null, wTimer:null,
     rec:null, chunks:[], recUrl:null, recording:false
   };
+
+  /* ---------- 全文连续播放模式 ----------
+   * 只改状态与按钮外观；音频始终是一条连续轨道，不按句 seek、不重建 audio。
+   * 连播与单句循环互斥；手动挑句 / 点词条 / 开循环都会退出连播。 */
+  function setCont(on){
+    st.cont=!!on;
+    var b=document.getElementById('shAll');
+    if(b){
+      b.classList.toggle('on',st.cont);
+      b.textContent=st.cont?'■ 停止连播':'▤ 全文播放';
+      b.title=st.cont?'停止连续播放，回到逐句点读':'从当前句连续播放到本节末尾';
+    }
+    return st.cont;
+  }
+
+  /* 连播推进：只换索引与 UI，绝不触碰 audio.currentTime */
+  function advanceSentence(i){
+    if(!st.cfg) return;
+    var t=st.cfg.sentences[i];
+    if(!t) return;
+    st.i=i;
+    st.finished=false;
+    st.endRetries=0;
+    if(st.renderPanel) st.renderPanel(t);
+    if(st.setActive) st.setActive();
+    if(st.updateProg) st.updateProg();
+  }
 
   /* ---------- 等 md-render 的异步 fetch 完成 ---------- */
   var handled=false, tries=0;
@@ -61,6 +91,7 @@
       p.title='点这句播放（播完停住）';
       st.spans[i]=p.querySelector('.snt');
       p.addEventListener('click',function(){
+        if(st.cont) setCont(false);      // 手动挑句 = 退出连播
         if(st.audio) playSentence(i,true);
         else st.pending=i;               // 音频对象还没建好，排队等就绪后补播
       });
@@ -140,6 +171,7 @@
   }
 
   function playWord(it, el){
+    if(st.cont) setCont(false);             // 点单词 = 定向查词，退出连播
     if(st.audio) st.audio.pause();          // 避免句子与单词混响
     var a=st.wordAudio;
     if(!a) return;
@@ -173,6 +205,7 @@
     dock.innerHTML=
       '<div class="sh-bar">'
       + '<button type="button" class="sh-main" id="shToggle"><span class="sh-ico">▶</span> 逐句跟读 · '+cfg.sentences.length+' 句</button>'
+      + '<button type="button" class="sh-all" id="shAll" title="从当前句连续播放到本节末尾">▤ 全文播放</button>'
       + '<span class="sh-cur" id="shCur">点这里展开，或直接点正文任意一句</span>'
       + '<button type="button" class="sh-open" id="shOpen">展开 ›</button>'
       +'</div>'
@@ -192,7 +225,7 @@
       + '   <button type="button" id="shPlayRec" disabled>回放我的</button>'
       + '   <span class="sh-status" id="shStatus">点加粗词可听美音发音；戴耳机效果最好，录音只存本机。</span>'
       + ' </div>'
-      + ' <div class="sh-hint">点一句播一句，播完自动停住，不会跳下一句；每句末尾留 1 秒空白跟读。卡住的点「单句循环」。快捷键：空格 播放/暂停，← → 切句。</div>'
+      + ' <div class="sh-hint">点一句播一句，播完自动停住；每句末尾留 1 秒空白跟读。想整节连着听，点顶部「全文播放」，从当前句一直播到本节末，不用逐句点。卡住的点「单句循环」。快捷键：空格 播放/暂停，← → 切句。</div>'
       +'</div>';
     document.body.appendChild(dock);
 
@@ -204,6 +237,7 @@
     var recBtn=document.getElementById('shRec'), playRecBtn=document.getElementById('shPlayRec');
     var statusEl=document.getElementById('shStatus');
     function setStatus(s){ statusEl.textContent=s; }
+    st.setStatus=setStatus;
 
     function togglePanel(force){
       var open=(typeof force==='boolean')?force:!dock.classList.contains('open');
@@ -213,6 +247,23 @@
     }
     document.getElementById('shToggle').addEventListener('click',function(){ togglePanel(); });
     document.getElementById('shOpen').addEventListener('click',function(){ togglePanel(); });
+
+    /* 全文播放：一次点击，从当前句连播到本节末 */
+    var allBtn=document.getElementById('shAll');
+    allBtn.addEventListener('click',function(){
+      if(st.cont){
+        a.pause();
+        setCont(false);
+        setStatus('已停止连播；点正文任意一句继续逐句跟读。');
+        return;
+      }
+      if(st.loop){ st.loop=false; loopBtn.classList.remove('on'); }   // 两种模式互斥
+      var start=st.i;
+      if(st.finished && start>=cfg.sentences.length-1) start=0;        // 已听完则重头连播
+      setCont(true);
+      playSentence(start,true);
+      setStatus('连续播放中：从第 '+(start+1)+' 句听到本节末，每句末尾留 1 秒空白可跟读；再点一次停止。');
+    });
 
     function renderPanel(t){
       noEl.textContent=('0'+(st.i+1)).slice(-2);
@@ -255,6 +306,19 @@
     a.addEventListener('play',function(){ st.finished=false; st.updatePlay(); setActive(); scheduleEnd(); });
     a.addEventListener('playing',function(){ if(!st.finished) scheduleEnd(); });  // 真正出声时重算，避免起播延迟
     a.addEventListener('pause',function(){ clearTimeout(st.endTimer); st.updatePlay(); setActive(); });
+    /* 自然播到音轨末尾：浏览器只发 ended、不发 pause，
+     * 这里兜底收尾，避免连播按钮一直亮着（timeupdate 稀疏时尤其需要）。 */
+    a.addEventListener('ended',function(){
+      clearTimeout(st.endTimer);
+      if(st.cont){
+        st.finished=true;
+        setCont(false);
+        if(st.setStatus) st.setStatus('全文播放结束 · 共 '+cfg.sentences.length+' 句；可重头再听或逐句跟读。');
+      }
+      if(st.updatePlay) st.updatePlay();
+      if(st.setActive) st.setActive();
+      if(st.updateProg) st.updateProg();
+    });
 
     playBtn.addEventListener('click',function(){
       if(a.paused){
@@ -263,11 +327,18 @@
         else { st.finished=false; a.play().catch(function(){}); }
       } else a.pause();
     });
-    document.getElementById('shPrev').addEventListener('click',function(){ playSentence(Math.max(0,st.i-1),true); });
-    document.getElementById('shNext').addEventListener('click',function(){ playSentence(Math.min(cfg.sentences.length-1,st.i+1),true); });
+    document.getElementById('shPrev').addEventListener('click',function(){
+      if(st.cont) setCont(false);
+      playSentence(Math.max(0,st.i-1),true);
+    });
+    document.getElementById('shNext').addEventListener('click',function(){
+      if(st.cont) setCont(false);
+      playSentence(Math.min(cfg.sentences.length-1,st.i+1),true);
+    });
     loopBtn.addEventListener('click',function(){
       st.loop=!st.loop;
       loopBtn.classList.toggle('on',st.loop);
+      if(st.loop && st.cont) setCont(false);      // atEnd 里 loop 优先，连播自动让位
       if(st.loop && st.finished) playSentence(st.i,true);
       else if(!a.paused) scheduleEnd();
     });
@@ -327,7 +398,8 @@
     if(!st.cfg || !st.audio || st.audio.paused) return;
     var t=st.cfg.sentences[st.i];
     if(!t) return;
-    var ms=Math.max(0,(t.e-st.audio.currentTime)/st.rate*1000)+15;
+    var rate=st.audio.playbackRate||st.rate||1;   // 跟随真实播放速率，别用墙钟猜测
+    var ms=Math.max(0,(t.e-st.audio.currentTime)/rate*1000)+15;
     st.endTimer=setTimeout(atEnd,ms);
   }
 
@@ -348,6 +420,26 @@
     if(st.loop){
       try{ a.currentTime=t.s; }catch(e){}
       scheduleEnd();
+      return;
+    }
+    /* 连播：不暂停、不 seek，只把「当前句」推进到下一句，音频继续自然播放。
+     * 句间 1 秒静音本来就编码在音轨里，连播会原样听到。 */
+    if(st.cont){
+      if(a.paused) return;                       // 手动暂停时停在原地，不推进
+      st.finished=false;
+      if(st.i+1<cfg.sentences.length){
+        advanceSentence(st.i+1);
+        scheduleEnd();
+      }else{
+        a.pause();
+        try{ a.currentTime=t.e; }catch(e){}
+        st.finished=true;
+        setCont(false);
+        if(st.updatePlay) st.updatePlay();
+        if(st.setActive) st.setActive();
+        if(st.updateProg) st.updateProg();
+        if(st.setStatus) st.setStatus('全文播放结束 · 共 '+cfg.sentences.length+' 句；可重头再听或逐句跟读。');
+      }
       return;
     }
     if(st.finished) return;
