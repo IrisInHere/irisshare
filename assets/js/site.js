@@ -81,7 +81,7 @@
     const css=document.createElement('style');
     css.textContent='.cp-toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,12px);'
       +'z-index:9999;background:var(--grad);color:#fff;padding:9px 18px;border-radius:var(--radius);'
-      +'font-size:13px;box-shadow:0 0 24px var(--mark-bg);opacity:0;pointer-events:none;'
+      +'font-size:13px;box-shadow:0 8px 26px rgba(11,95,232,.28);opacity:0;pointer-events:none;'
       +'transition:opacity .22s ease,transform .22s ease;max-width:88vw;text-align:center;}'
       +'.cp-toast.show{opacity:1;transform:translate(-50%,0);}'
       +'.site-footer .copyright-note{color:var(--text-soft);font-size:12px;}'
