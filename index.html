@@ -7,49 +7,90 @@
 <meta property="og:title" content="友间自持 · Among Friends, On Our Own Terms">
 <meta property="og:description" content="真实地活，如实地讲，掌握选择。在朋友之间分享持续成长的历程，把选择权留给自己。">
 <meta property="og:url" content="https://irisinhere.github.io/irisshare/">
-<meta property="og:image" content="https://irisinhere.github.io/irisshare/assets/img/og-cover-v7.png">
+<meta property="og:image" content="https://irisinhere.github.io/irisshare/assets/img/og-cover-v9.png">
 <title>友间自持 · Among Friends, On Our Own Terms</title>
-<script>try{const t=localStorage.getItem('irisshare-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261226d">
+<script>try{const t=localStorage.getItem('irisshare-theme');document.documentElement.setAttribute('data-theme',t||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261226j">
 </head>
 <body>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="index.html">友间自持<small>Among Friends, On Our Own Terms</small></a>
+  <a class="brand" href="index.html" aria-label="友间自持，首页"><span>友间自持</span><svg class="spark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg><small>@IRISSHARE — 26.12.2026</small></a>
   <nav class="nav">
     <a href="index.html" class="active">首页</a>
     <a href="reading.html">英文阅读</a>
     <a href="notes.html">阅读笔记</a>
     <a href="ai-finance.html">AI财务</a>
     <a href="links.html">常用网站</a>
-    <a href="about.html">关于</a>
   </nav>
   <div class="tools">
-    <button class="icon-btn" id="themeToggle" title="切换深色 / 浅色">☾</button>
+    <button class="theme-toggle" id="themeToggle" type="button" title="切换深色 / 浅色" aria-label="切换深色 / 浅色"><svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+    <a class="btn-pill" href="about.html">关于</a>
   </div>
 </div></header>
 
 <main>
-  <!-- ① Hero -->
+  <!-- ① 两栏 Hero + Colophon -->
   <section class="hm-hero wrap">
-    <div class="hm-kicker">Among Friends, On Our Own Terms</div>
-    <h1>友间自持</h1>
-    <p class="hm-tagline">真实地活，如实地讲，掌握选择。</p>
-    <p class="hm-intro">在朋友之间分享持续成长的历程——成功、失败、挫折和犹豫，都算真实的体验。而选择权和主动权，始终留在自己手里。</p>
-    <div class="hm-actions">
-      <a class="btn primary" href="reading.html">开始阅读</a>
-      <a class="btn" href="notes.html">看读书笔记</a>
+    <div class="hm-hero-grid">
+      <div class="hm-hero-left">
+        <div class="hm-kicker">Shenzhen · Reading · Writing · Long-term</div>
+        <h1>友间<em>自持</em></h1>
+        <p class="hm-tagline">Among Friends, On Our Own Terms</p>
+        <p class="hm-intro">真实地活，如实地讲，掌握选择。在朋友之间分享持续成长的历程——成功、失败、挫折和犹豫，都算真实的体验；而选择权和主动权，始终留在自己手里。</p>
+        <div class="hm-actions">
+          <a class="btn primary" href="reading.html">开始阅读 →</a>
+          <a class="btn" href="notes.html">看读书笔记</a>
+        </div>
+        <div class="hm-facts">
+          <div class="hm-fact"><span class="k">Current</span><span class="v">Beyond Feelings · 英文原版精读</span></div>
+          <div class="hm-fact"><span class="k">Lessons</span><span class="v" id="hmFactLessons">—</span></div>
+          <div class="hm-fact"><span class="k">Notes</span><span class="v" id="hmFactNotes">—</span></div>
+          <div class="hm-fact"><span class="k">Cadence</span><span class="v">不定时 · 长期主义</span></div>
+        </div>
+      </div>
+
+      <aside class="hm-colophon">
+        <span class="hm-colophon-tag">§ Dispatch · Colophon</span>
+        <div class="hm-colophon-top">
+          <svg class="hm-map" viewBox="0 0 200 112" fill="none" stroke="currentColor" stroke-width=".7" aria-hidden="true">
+            <path d="M0 28H200M0 56H200M0 84H200M40 0V112M80 0V112M120 0V112M160 0V112" opacity=".55"/>
+            <circle cx="128" cy="62" r="3" fill="var(--accent)" stroke="none"/>
+            <circle cx="128" cy="62" r="8" stroke="var(--accent)" opacity=".5"/>
+            <path d="M128 62L148 40M128 62L104 48" stroke="var(--accent)" opacity=".45"/>
+          </svg>
+          <div class="hm-bureaux">
+            <b>Bureaux</b>
+            Shenzhen<br>
+            → Reading<br>
+            → Writing<br>
+            22.54°N 114.06°E
+          </div>
+        </div>
+        <div class="hm-colophon-rows">
+          <div class="hm-crow"><span class="cdot"></span><span class="ck">Reading</span><span class="cv">英文阅读 <small>逐句精读</small></span></div>
+          <div class="hm-crow"><span class="cdot"></span><span class="ck">Writing</span><span class="cv">阅读笔记 <small>内化成自己的话</small></span></div>
+          <div class="hm-crow"><span class="cdot"></span><span class="ck">Shipping</span><span class="cv">AI 财务 <small>工作流实践</small></span></div>
+          <div class="hm-crow"><span class="cdot"></span><span class="ck">Index</span><span class="cv">常用网站 <small>按用途分类</small></span></div>
+        </div>
+        <div class="hm-colophon-foot">
+          <span>Set in Newsreader, Inter &amp; CJK Sans</span>
+          <span class="hm-date">26 DEC 2026</span>
+        </div>
+      </aside>
     </div>
-    <div class="hm-facts">
-      <div class="hm-fact"><span class="k">在读</span><span class="v">Beyond Feelings</span></div>
-      <div class="hm-fact"><span class="k">讲义</span><span class="v" id="hmFactLessons">—</span></div>
-      <div class="hm-fact"><span class="k">笔记</span><span class="v" id="hmFactNotes">—</span></div>
-      <div class="hm-fact"><span class="k">节奏</span><span class="v">不定时</span></div>
+    <div class="hm-ticker">
+      <span>·</span><span>Beyond Feelings</span><span class="sep">·</span><span>英文原版精读</span>
+      <span class="sep">·</span><span>阅读笔记</span><span class="sep">·</span><span>AI 财务</span>
+      <span class="sep">·</span><span>常用网站</span><span class="sep">·</span><span>Set in Newsreader, Inter &amp; CJK Sans</span><span class="sep">·</span>
     </div>
   </section>
 
   <!-- ② 正在读 -->
   <section class="hm-section wrap">
-    <div class="hm-sec-head"><h2>正在读</h2><a href="reading.html">全部章节 →</a></div>
+    <div class="hm-sec-head">
+      <div class="hm-sec-left"><span class="hm-sec-num">§ 01 · Reading</span><h2>正在读 — <em>a commonplace book, kept in public</em></h2></div>
+      <a href="reading.html">ALL →</a>
+    </div>
     <div class="hm-reading">
       <div class="hm-rd-main">
         <div class="hm-rd-kicker">Current Book · English Original Reading</div>
@@ -64,7 +105,9 @@
 
   <!-- ③ 模块目录卡 -->
   <section class="hm-section wrap">
-    <div class="hm-sec-head"><h2>目录</h2></div>
+    <div class="hm-sec-head">
+      <div class="hm-sec-left"><span class="hm-sec-num">§ 02 · Index</span><h2>目录 — <em>four shelves, one rhythm</em></h2></div>
+    </div>
     <div class="hm-cards">
       <a class="hm-card feature" href="reading.html">
         <span class="hm-card-kicker">01 · 主打</span>
@@ -95,7 +138,10 @@
 
   <!-- ④ 最新更新 -->
   <section class="hm-section wrap">
-    <div class="hm-sec-head"><h2>最新更新</h2><span class="hm-sec-note">按日期，跨模块自动汇总</span></div>
+    <div class="hm-sec-head">
+      <div class="hm-sec-left"><span class="hm-sec-num">§ 03 · Latest</span><h2>最新更新 — <em>kept in public</em></h2></div>
+      <span class="hm-sec-note">按日期，跨模块自动汇总</span>
+    </div>
     <div class="hm-journal" id="hmJournal"><div class="empty">加载中…</div></div>
   </section>
 </main>
@@ -104,6 +150,6 @@
   <span>© 2026 友间自持</span>
   <span>真实地活，如实地讲，掌握选择 · <a href="about.html">关于</a></span>
 </div></footer>
-<script src="assets/js/site.js?v=20261226d"></script>
-<script src="assets/js/home.js?v=20261226d"></script>
+<script src="assets/js/site.js?v=20261226j"></script>
+<script src="assets/js/home.js?v=20261226j"></script>
 </body></html>

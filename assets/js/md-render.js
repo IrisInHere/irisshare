@@ -168,15 +168,20 @@
 
         const metaEl=document.getElementById('noteMeta');
         if(metaEl){
-          const parts=[];
+          const title=fm.title||'笔记';
+          const crumb='<div class="breadcrumb"><a href="index.html">IrisShare</a><span class="sep">/</span>'
+            +'<a href="notes.html">阅读笔记</a><span class="sep">/</span><span>'+esc(title)+'</span></div>';
+          const plain=body.replace(/```[\s\S]*?```/g,'').replace(/[#>*`_~|\[\]]/g,'').replace(/\s+/g,'');
+          const chars=plain.length, mins=Math.max(1,Math.round(chars/400));
+          const parts=['<span>约 '+chars+' 字 · 约 '+mins+' 分钟</span>'];
           if(fm.book_id) parts.push('<span class="mid">ID '+esc(fm.book_id)+'</span>');
           if(fm.author) parts.push('<span class="ma">'+esc(fm.author)+'</span>');
           const cat=fm.genre||fm.category||'';
           if(cat) parts.push('<span class="mg">'+esc(cat)+'</span>');
+          if(fm.date||fm.updated) parts.push('<span class="md">'+esc(fm.date||fm.updated)+'</span>');
           if(Array.isArray(fm.tags)&&fm.tags.length) parts.push('<span class="mt">'+fm.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</span>');
-          if(fm.date) parts.push('<span class="md">'+esc(fm.date)+'</span>');
-          metaEl.innerHTML=parts.join('');
-          metaEl.style.display=parts.length?'flex':'none';
+          metaEl.innerHTML=crumb+'<div class="kicker-row">'+parts.join('')+'</div>';
+          metaEl.style.display='block';
         }
 
         if(tocEl){
