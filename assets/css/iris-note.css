@@ -1,18 +1,18 @@
-/* ===== 阅读笔记正文 · 暖米灰 / 冷灰蓝 / 深炭灰（变量驱动，支持深色/字号） ===== */
+/* ===== 阅读笔记正文 · 编辑式极简（近白纸底 / 墨黑字 / 赭红点缀，变量驱动） ===== */
 .note-content{
   --nc-text:var(--text);
-  --nc-primary:var(--primary);
-  --nc-block:var(--surface-2);
+  --nc-primary:var(--accent);
+  --nc-block:var(--soft);
   --nc-mark-bg:var(--mark-bg);
   --nc-mark-text:var(--mark-text);
   --nc-em:var(--em);
-  --nc-border:var(--border-strong);
+  --nc-border:var(--border);
   --nc-code-bg:var(--code-bg);
-  --nc-img-shadow:rgba(58,54,51,.14);
-  --nc-table-head:var(--slate-700);
-  --nc-table-head-text:#fff;
-  --nc-stripe:#f2ece4;
-  --nc-hover:var(--mark-bg);
+  --nc-img-shadow:none;
+  --nc-table-head:var(--surface);
+  --nc-table-head-text:var(--muted);
+  --nc-stripe:#f6f4ef;
+  --nc-hover:var(--soft);
 
   max-width:860px; width:100%; margin:0 auto; min-width:0; box-sizing:border-box;
   font-family:var(--sans);
@@ -26,26 +26,25 @@
 .table-scroll{position:relative; margin:1.2em 0;}
 .table-wrap{width:100%; max-width:100%; overflow:auto; -webkit-overflow-scrolling:touch; max-height:75vh;}
 [data-theme="dark"] .note-content{
-  --nc-stripe:#403c39;
-  --nc-img-shadow:rgba(0,0,0,.4);
-  --nc-table-head:var(--slate-700);
+  --nc-stripe:#1f1e1c;
+  --nc-img-shadow:none;
 }
 .note-content h1,.note-content h2,.note-content h3,.note-content h4,.note-content h5,.note-content h6{
   font-family:var(--serif); color:var(--nc-primary); line-height:1.35;
 }
 .note-content h1{font-size:1.9em; text-align:center; margin:0 0 1.4em; padding-top:.4em;}
 .note-content h2{
-  font-size:1.45em; display:inline-block; background:var(--nc-primary); color:#fff;
-  padding:4px 16px; border-radius:8px; margin:.6em 0;
+  font-size:1.42em; display:block; background:transparent; color:var(--nc-text);
+  border-bottom:1px solid var(--nc-border); padding:0 0 8px; margin:1.3em 0 .7em;
 }
-.note-content h3{font-size:1.25em; margin:1.1em 0 .6em;}
-.note-content h4{font-size:1.1em; margin:.9em 0;}
-.note-content h5,.note-content h6{font-size:1em; margin:.7em 0;}
+.note-content h3{font-size:1.22em; color:var(--nc-text); margin:1.1em 0 .6em;}
+.note-content h4{font-size:1.1em; color:var(--nc-text); margin:.9em 0;}
+.note-content h5,.note-content h6{font-size:1em; color:var(--nc-text); margin:.7em 0;}
 .note-content p{margin:.7em 0;}
-.note-content strong{color:var(--nc-primary); font-weight:700;}
+.note-content strong{color:var(--nc-text); font-weight:700;}
 .note-content em{color:var(--nc-em); font-style:normal;}
 .note-content a{color:var(--nc-primary); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;}
-.note-content mark{background:var(--nc-mark-bg); color:var(--nc-mark-text); font-weight:500; padding:2px 5px; border-radius:4px;}
+.note-content mark{background:var(--nc-mark-bg); color:var(--nc-mark-text); font-weight:500; padding:2px 5px; border-radius:2px;}
 .note-content ul,.note-content ol{margin:.6em 0; padding-left:1.4em;}
 .note-content li{margin:.35em 0;}
 .note-content ul{list-style:disc;}
@@ -53,24 +52,25 @@
 .note-content ol{list-style:decimal;}
 .note-content blockquote{
   border-left:3px solid var(--nc-primary); background:var(--nc-block);
-  padding:14px 20px; margin:1.2em 0; border-radius:0 8px 8px 0; color:var(--nc-text);
+  padding:14px 20px; margin:1.2em 0; border-radius:0; color:var(--nc-text);
 }
 .note-content blockquote p{margin:.3em 0;}
 .note-content code{
   font-family:var(--mono); font-size:.92em; color:var(--nc-primary);
-  background:var(--nc-code-bg); padding:2px 5px; border-radius:4px;
+  background:var(--nc-code-bg); padding:2px 5px; border-radius:2px;
 }
-.note-content pre{background:var(--nc-code-bg); border:1px solid var(--nc-border); border-radius:10px; padding:14px 16px; overflow:auto; max-width:100%;}
+.note-content pre{background:var(--nc-code-bg); border:1px solid var(--nc-border); border-radius:2px; padding:14px 16px; overflow:auto; max-width:100%;}
 .note-content pre code{background:transparent; padding:0; color:var(--nc-text); font-size:.9em;}
-.note-content img{max-width:100%; display:block; margin:1em auto; border-radius:8px; box-shadow:0 6px 18px var(--nc-img-shadow);}
+.note-content img{max-width:100%; display:block; margin:1em auto; border-radius:2px; box-shadow:none;}
 .note-content hr{border:0; border-top:2px solid var(--nc-block); margin:2em 0;}
 .note-content table{border-collapse:collapse; width:auto; min-width:100%; margin:1.2em 0; font-size:.95em; border:1px solid var(--nc-border); table-layout:auto;}
 .note-content th,.note-content td{border:1px solid var(--nc-border); padding:9px 12px; text-align:left; vertical-align:top;}
 /* 短内容单元格不换行：列宽随内容自适应，不再被均分列宽硬性换行切断 */
 .note-content .cell-nowrap{white-space:nowrap;}
-/* 表头：冷灰蓝底、冻结在滚动容器顶部（长表格内部滚动时表头常驻） */
+/* 表头：纸底细线 + 小字大写（编辑式），冻结在滚动容器顶部 */
 .note-content thead th{
-  background:var(--nc-table-head); color:var(--nc-table-head-text); text-align:center; font-weight:700;
+  background:var(--nc-table-head); color:var(--nc-table-head-text); text-align:left; font-weight:600;
+  font-size:.85em; letter-spacing:.08em; text-transform:uppercase;
   position:sticky; top:0; z-index:5;
 }
 /* 首列冻结：横向滚动时首列常驻左缘；背景与行斑马纹/悬停协调，避免滚动穿透 */
@@ -81,7 +81,7 @@
 .note-content tbody tr:nth-child(even) td:first-child{background:var(--nc-stripe);}
 .note-content tbody tr:nth-child(even) th:first-child{background:var(--nc-stripe);}
 .note-content tbody tr:hover td:first-child{background:var(--nc-hover);}
-/* 表头 × 首列 交叉角：层级最高、保持冷灰蓝白字，避免滚动时被覆盖 */
+/* 表头 × 首列 交叉角：层级最高、保持纸底细线，避免滚动时被覆盖 */
 .note-content thead th:first-child{z-index:6; background:var(--nc-table-head); color:var(--nc-table-head-text);}
 /* 斑马纹 / 悬停（首列之外的列） */
 .note-content tbody tr:nth-child(even){background:var(--nc-stripe);}
@@ -93,21 +93,21 @@
  * 3) 左右箭头按钮：悬停表格时出现，点击横向滚动大半屏
  * 4) 右侧渐隐遮罩：提示右侧还有内容 */
 .note-content .table-wrap::-webkit-scrollbar{width:12px; height:12px;}
-.note-content .table-wrap::-webkit-scrollbar-track{background:var(--nc-block); border-radius:6px;}
-.note-content .table-wrap::-webkit-scrollbar-thumb{background:var(--nc-border); border-radius:6px; border:2px solid var(--nc-block);}
+.note-content .table-wrap::-webkit-scrollbar-track{background:var(--nc-block); border-radius:2px;}
+.note-content .table-wrap::-webkit-scrollbar-thumb{background:var(--nc-border); border-radius:2px; border:2px solid var(--nc-block);}
 .note-content .table-wrap::-webkit-scrollbar-thumb:hover{background:var(--nc-primary);}
 .note-content .table-wrap{scrollbar-width:thin; scrollbar-color:var(--nc-border) var(--nc-block);}
 
 /* 冻结首列右侧边界：明确"冻结区"与"滚动区"的分界 */
-.note-content th:first-child,.note-content td:first-child{box-shadow:3px 0 6px -4px rgba(0,0,0,.22);}
+.note-content th:first-child,.note-content td:first-child{box-shadow:1px 0 0 var(--nc-border);}
 
 /* 左右箭头按钮：hover 表格容器时显现 */
 .note-content .ts-btn{
   position:absolute; top:50%; transform:translateY(-50%); z-index:30;
   width:30px; height:54px; display:flex; align-items:center; justify-content:center;
-  border:0; border-radius:10px; cursor:pointer;
+  border:0; border-radius:2px; cursor:pointer;
   background:var(--nc-primary); color:#fff; font-size:18px; line-height:1;
-  opacity:0; transition:opacity .2s; box-shadow:0 2px 8px rgba(0,0,0,.18);
+  opacity:0; transition:opacity .2s; box-shadow:none;
 }
 .note-content .ts-btn:hover{opacity:1 !important;}
 .note-content .ts-btn:disabled{opacity:0 !important; cursor:default; pointer-events:none;}
