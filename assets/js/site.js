@@ -65,6 +65,32 @@
     window.addEventListener('resize',updateMeter);
   }
 
+  // 手机端目录抽屉（<=900px）：右缘把手展开 / 收起按钮、遮罩、Esc、点条目自动收起
+  const tocAside=document.getElementById('tocAside');
+  const tocHandle=document.getElementById('tocHandle');
+  if(tocAside && tocHandle){
+    const scrim=document.getElementById('tocScrim');
+    const closeBtn=document.getElementById('tocClose');
+    const mq=window.matchMedia('(max-width:900px)');
+    const isOpen=()=>tocAside.classList.contains('open');
+    const openDrawer=()=>{ tocAside.classList.add('open'); if(scrim) scrim.classList.add('show'); tocHandle.setAttribute('aria-expanded','true'); };
+    const closeDrawer=()=>{ tocAside.classList.remove('open'); if(scrim) scrim.classList.remove('show'); tocHandle.setAttribute('aria-expanded','false'); };
+    tocHandle.addEventListener('click',()=>{ isOpen()?closeDrawer():openDrawer(); });
+    if(closeBtn) closeBtn.addEventListener('click',closeDrawer);
+    if(scrim) scrim.addEventListener('click',closeDrawer);
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape' && isOpen()) closeDrawer(); });
+    // 点目录条目：先收起抽屉，再滚到对应小节（避免抽屉动画挡视线）
+    tocAside.addEventListener('click',e=>{
+      const a=e.target.closest && e.target.closest('a.toc-link');
+      if(!a) return;
+      if(mq.matches) closeDrawer();
+      const el=document.getElementById((a.getAttribute('href')||'').slice(1));
+      if(el){ e.preventDefault(); setTimeout(()=>el.scrollIntoView({behavior:'auto', block:'start'}), mq.matches?60:0); }
+    });
+    const onChange=()=>{ if(!mq.matches && isOpen()) closeDrawer(); };
+    if(mq.addEventListener) mq.addEventListener('change',onChange); else if(mq.addListener) mq.addListener(onChange);
+  }
+
   /* ---------- 内容保护（轻量层，2026-12-06） ----------
    * 拦复制 / 剪切 / 正文右键 / 正文拖拽；不禁用选中，划词查词与划词翻译必须可用。
    * 这一层只挡顺手复制，挡不住 DevTools、查看源代码、curl、截图 OCR——那是静态站的物理限制。 */

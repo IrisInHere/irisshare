@@ -33,9 +33,9 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261226k">
-<link rel="stylesheet" href="assets/css/iris-note.css?v=20261226k">
-<link rel="stylesheet" href="assets/css/reading.css?v=20261226k">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226l">
+<link rel="stylesheet" href="assets/css/iris-note.css?v=20261226l">
+<link rel="stylesheet" href="assets/css/reading.css?v=20261226l">
 <link rel="stylesheet" href="assets/js/lib/katex/katex.min.css">
 <link id="hljs-theme" rel="stylesheet" href="assets/css/hljs-light.css">
 </head>
@@ -61,6 +61,7 @@
   </div>
   <article class="note-content" id="noteBody"><p style="color:var(--text-soft)">加载中…</p></article>
   <aside class="toc-side" id="tocAside" aria-label="文章目录">
+    <div class="toc-drawer-head"><span>目录</span><button class="toc-close" id="tocClose" type="button" aria-label="收起目录">收起<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div id="toc"></div>
     <div class="toc-util">
       <div class="toc-util-row"><span class="tu-label">字号</span><span class="tu-val" id="fontLabel">18px</span></div>
@@ -74,6 +75,9 @@
   </aside>
 </main>
 
+<button class="toc-handle" id="tocHandle" type="button" aria-controls="tocAside" aria-expanded="false" aria-label="展开文章目录"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>目录</span></button>
+<div class="toc-scrim" id="tocScrim" aria-hidden="true"></div>
+
 <footer class="site-footer"><div class="inner">
   <span>© 2026 友间自持</span>
   <span>真实地活，如实地讲，掌握选择 · <a href="about.html">关于</a></span>
@@ -81,10 +85,10 @@
 <script src="assets/js/lib/marked.umd.js"></script>
 <script src="assets/js/lib/katex/katex.min.js"></script>
 <script src="assets/js/lib/highlight.min.js"></script>
-<script src="assets/js/content.js?v=20261226k"></script>
-<script src="assets/js/md-render.js?v=20261226k"></script>
-<script src="assets/js/site.js?v=20261226k"></script>
-<script src="assets/js/reading.js?v=20261226k"></script>
+<script src="assets/js/content.js?v=20261226l"></script>
+<script src="assets/js/md-render.js?v=20261226l"></script>
+<script src="assets/js/site.js?v=20261226l"></script>
+<script src="assets/js/reading.js?v=20261226l"></script>
 <script>
   var noteFile=window.__noteFile||new URLSearchParams(location.search).get('file');
   if(noteFile && /^(reading|notes|ai-finance)\//.test(noteFile) && window.renderNote) renderNote(noteFile);
