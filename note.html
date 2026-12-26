@@ -33,9 +33,9 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261226j">
-<link rel="stylesheet" href="assets/css/iris-note.css?v=20261226j">
-<link rel="stylesheet" href="assets/css/reading.css?v=20261226j">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226k">
+<link rel="stylesheet" href="assets/css/iris-note.css?v=20261226k">
+<link rel="stylesheet" href="assets/css/reading.css?v=20261226k">
 <link rel="stylesheet" href="assets/js/lib/katex/katex.min.css">
 <link id="hljs-theme" rel="stylesheet" href="assets/css/hljs-light.css">
 </head>
@@ -56,28 +56,22 @@
 </div></header>
 
 <main class="reader">
-  <div class="toc-drawer" id="tocDrawer">
-    <aside id="toc"></aside>
-    <div class="toc-tools">
-      <span class="toc-tools-label">字号</span>
-      <div class="grp">
-        <button id="fontDec" title="缩小字号">A−</button>
-        <span class="lbl" id="fontLabel">18px</span>
-        <button id="fontInc" title="放大字号">A+</button>
-        <button id="fontReset" title="恢复默认">重置</button>
+  <div class="note-head">
+    <div class="note-meta" id="noteMeta" style="display:none"></div>
+  </div>
+  <article class="note-content" id="noteBody"><p style="color:var(--text-soft)">加载中…</p></article>
+  <aside class="toc-side" id="tocAside" aria-label="文章目录">
+    <div id="toc"></div>
+    <div class="toc-util">
+      <div class="toc-util-row"><span class="tu-label">字号</span><span class="tu-val" id="fontLabel">18px</span></div>
+      <div class="toc-util-btns">
+        <button class="tu" id="fontDec" type="button" title="缩小字号">A−</button>
+        <button class="tu" id="fontInc" type="button" title="放大字号">A+</button>
+        <button class="tu" id="fontReset" type="button" title="恢复默认">重置</button>
       </div>
     </div>
-    <button class="toc-fab" id="tocFab" aria-expanded="false" aria-label="展开 / 收起目录" title="展开 / 收起目录">
-      <svg class="toc-fab-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 5 L15 12 L9 19"/>
-        <path d="M15 5 L21 12 L15 19"/>
-      </svg>
-    </button>
-  </div>
-  <div class="note-col">
-    <div class="note-meta" id="noteMeta" style="display:none"></div>
-    <article class="note-content" id="noteBody"><p style="color:var(--text-soft)">加载中…</p></article>
-  </div>
+    <div class="reading-meter" aria-hidden="true"><span class="rm-fill" id="rmFill"></span><span class="rm-rest" id="rmRest">░░░░░░░░░░░░░░░░░░░░</span><span class="rm-pct" id="rmPct">00%</span></div>
+  </aside>
 </main>
 
 <footer class="site-footer"><div class="inner">
@@ -87,10 +81,10 @@
 <script src="assets/js/lib/marked.umd.js"></script>
 <script src="assets/js/lib/katex/katex.min.js"></script>
 <script src="assets/js/lib/highlight.min.js"></script>
-<script src="assets/js/content.js?v=20261226j"></script>
-<script src="assets/js/md-render.js?v=20261226j"></script>
-<script src="assets/js/site.js?v=20261226j"></script>
-<script src="assets/js/reading.js?v=20261226j"></script>
+<script src="assets/js/content.js?v=20261226k"></script>
+<script src="assets/js/md-render.js?v=20261226k"></script>
+<script src="assets/js/site.js?v=20261226k"></script>
+<script src="assets/js/reading.js?v=20261226k"></script>
 <script>
   var noteFile=window.__noteFile||new URLSearchParams(location.search).get('file');
   if(noteFile && /^(reading|notes|ai-finance)\//.test(noteFile) && window.renderNote) renderNote(noteFile);

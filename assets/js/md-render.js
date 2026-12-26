@@ -71,25 +71,6 @@
     return { fm, body };
   }
 
-  /* 把扁平标题列表按层级构造成树（支持跳级） */
-  function buildTree(flat){
-    const root={lv:0, children:[]};
-    const stack=[root];
-    flat.forEach(item=>{
-      const node={lv:item.lv, id:item.id, text:item.text, children:[]};
-      while(stack.length>1 && stack[stack.length-1].lv>=node.lv) stack.pop();
-      stack[stack.length-1].children.push(node);
-      stack.push(node);
-    });
-    return root.children;
-  }
-  function loadTocCollapse(file){
-    try{ return JSON.parse(localStorage.getItem('irisshare-toc::'+file)||'{}')||{}; }catch(e){ return {}; }
-  }
-  function saveTocCollapse(file,map){
-    try{ localStorage.setItem('irisshare-toc::'+file, JSON.stringify(map)); }catch(e){}
-  }
-
   /* 正文统一走 content.js：URL 里的 .md 是逻辑 ID，实际请求 content/ 下的编码文件。
    * 若 content.js 未加载（旧缓存/本地直接打开源文件），退回原路径，保证源仓库也能预览。 */
   function fetchText(file, tries){
@@ -169,8 +150,9 @@
         const metaEl=document.getElementById('noteMeta');
         if(metaEl){
           const title=fm.title||'笔记';
+          const mod=/^reading\//.test(file)?['reading.html','英文阅读']:/^ai-finance\//.test(file)?['ai-finance.html','AI 财务']:['notes.html','阅读笔记'];
           const crumb='<div class="breadcrumb"><a href="index.html">IrisShare</a><span class="sep">/</span>'
-            +'<a href="notes.html">阅读笔记</a><span class="sep">/</span><span>'+esc(title)+'</span></div>';
+            +'<a href="'+mod[0]+'">'+mod[1]+'</a><span class="sep">/</span><span>'+esc(title)+'</span></div>';
           const plain=body.replace(/```[\s\S]*?```/g,'').replace(/[#>*`_~|\[\]]/g,'').replace(/\s+/g,'');
           const chars=plain.length, mins=Math.max(1,Math.round(chars/400));
           const parts=['<span>约 '+chars+' 字 · 约 '+mins+' 分钟</span>'];
@@ -185,64 +167,50 @@
         }
 
         if(tocEl){
-          const tree=buildTree(toc);
-          const collapseMap=loadTocCollapse(file);
-          const renderNode=n=>{
-            const hasKids=n.children && n.children.length;
-            const li=document.createElement('div');
-            li.className='toc-node lv'+n.lv;
-            const row=document.createElement('div');
-            row.className='toc-row';
-            const link=document.createElement('a');
-            link.href='#'+n.id;
-            link.className='toc-link';
-            link.textContent=n.text;
-            link.addEventListener('click',e=>{
-              e.preventDefault();
-              const el=document.getElementById(n.id);
-              if(el) el.scrollIntoView({behavior:'auto', block:'start'});
+          // 右侧目录：参考站 .toc.toc-r「章节」列表（h2 起；h1 是文章标题，不重复列入）
+          let items=toc.filter(t=>t.lv>=2 && t.lv<=4);
+          if(!items.length) items=toc.slice(0,1);
+          const base=items.length?Math.min.apply(null,items.map(t=>t.lv)):2;
+          let html='<div class="toc-panel"><h4>目录</h4>'
+            +'<div class="toc-lang-head"><span>章节</span><span class="toc-count">共 '+items.length+' 节</span></div>';
+          if(items.length){
+            html+='<ol class="toc-list">';
+            items.forEach(t=>{
+              const lv=Math.max(2,Math.min(4,2+(t.lv-base)));
+              html+='<li class="toc-item lv'+lv+'"><a class="toc-link" href="#'+t.id+'">'+esc(t.text)+'</a></li>';
             });
-            const defaultCollapsed=n.lv>=3;                       // 默认展开至 h3，h4 及以下默认收起
-            const collapsed=(n.id in collapseMap)?!!collapseMap[n.id]:defaultCollapsed;
-            if(hasKids){
-              const btn=document.createElement('button');
-              btn.className='toc-toggle';
-              btn.setAttribute('aria-label', collapsed?'展开子目录':'收起子目录');
-              btn.textContent=collapsed?'▸':'▾';
-              btn.addEventListener('click',ev=>{
-                ev.stopPropagation();
-                const isCollapsed=li.classList.toggle('collapsed');
-                btn.textContent=isCollapsed?'▸':'▾';
-                collapseMap[n.id]=isCollapsed;
-                saveTocCollapse(file,collapseMap);
-              });
-              row.appendChild(btn);
-            }
-            row.appendChild(link);
-            li.appendChild(row);
-            if(hasKids){
-              const kids=document.createElement('div');
-              kids.className='toc-children';
-              n.children.forEach(c=>kids.appendChild(renderNode(c)));
-              li.appendChild(kids);
-              if(collapsed) li.classList.add('collapsed');
-            }
-            return li;
-          };
-          const wrap=document.createElement('div');
-          wrap.className='toc-tree';
-          tree.forEach(n=>wrap.appendChild(renderNode(n)));
-          tocEl.innerHTML='<div class="toc-title">目录</div>';
-          tocEl.appendChild(wrap);
+            html+='</ol>';
+          } else {
+            html+='<div class="toc-empty">本篇暂无小节</div>';
+          }
+          html+='</div>';
+          tocEl.innerHTML=html;
 
           const links=[...tocEl.querySelectorAll('a.toc-link')];
-          const obs=new IntersectionObserver(es=>{
-            es.forEach(en=>{ if(en.isIntersecting){
-              const id='#'+en.target.id;
-              links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')===id));
-            }});
-          },{ rootMargin:'-80px 0px -70% 0px' });
-          toc.forEach(t=>{ const el=document.getElementById(t.id); if(el) obs.observe(el); });
+          const setActive=id=>{ links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+id)); };
+          links.forEach(a=>{
+            a.addEventListener('click',e=>{
+              e.preventDefault();
+              const el=document.getElementById(a.getAttribute('href').slice(1));
+              if(el) el.scrollIntoView({behavior:'auto', block:'start'});
+            });
+          });
+          // 当前小节高亮：取最后一个越过顶栏（约 140px）的标题，始终有一项保持高亮
+          const heads=items.map(t=>({ id:t.id, el:document.getElementById(t.id) })).filter(x=>x.el);
+          let rafId=0;
+          const syncActive=()=>{
+            let cur=heads.length?heads[0].id:null;
+            for(let k=0;k<heads.length;k++){
+              if(heads[k].el.getBoundingClientRect().top<=140) cur=heads[k].id; else break;
+            }
+            if(cur) setActive(cur);
+          };
+          window.addEventListener('scroll',()=>{
+            if(rafId) return;
+            rafId=requestAnimationFrame(()=>{ rafId=0; syncActive(); });
+          },{passive:true});
+          window.addEventListener('resize',syncActive);
+          syncActive();
         }
         // 每篇正文末尾追加版权声明（成品页可见，禁用 JS 时不显示——防护本身也依赖 JS）
         if(!box.querySelector('.content-copyright')){

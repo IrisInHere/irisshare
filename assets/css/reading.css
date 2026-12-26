@@ -62,8 +62,7 @@
 .rdg-lesson .arrow{color:var(--link); font-size:.9rem;}
 
 /* ---------- 讲义阅读页 ---------- */
-body.reading-note .note-col{width:100%; max-width:860px; margin:0 auto; box-sizing:border-box;}
-body.reading-note .note-content{max-width:100%; text-align:left;}
+body.reading-note .note-content{width:100%; text-align:left;}
 body.reading-note{padding-bottom:78px;}
 body.reading-note.sh-open{padding-bottom:280px;}
 
