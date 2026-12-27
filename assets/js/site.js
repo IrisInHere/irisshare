@@ -1,6 +1,14 @@
 /* site.js — 深色切换 / 字号调节（持久化） / 导航高亮 */
 (function(){
   const root=document.documentElement;
+  // 顶栏当天日期（DD.MM.YYYY，与 lixiaolai.com 一致），静态 HTML 中为兜底日期
+  (function syncBrandDate(){
+    const d=new Date(), p=n=>String(n).padStart(2,'0');
+    const el=document.getElementById('brandDate');
+    if(el) el.textContent=' — '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear();
+    const hd=document.querySelector('.hm-date');
+    if(hd) hd.textContent=p(d.getDate())+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]+' '+d.getFullYear();
+  })();
   // 同步顶栏实际高度（手机端导航换行后更高），供吸顶工具栏定位
   function syncHeaderH(){
     const h=document.querySelector('.site-header');

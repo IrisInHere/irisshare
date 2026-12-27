@@ -135,7 +135,8 @@ b,strong{color:var(--strong); font-weight:600;}
 }
 .brand small{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
   color:var(--text-faint); font-weight:400; padding-left:12px; border-left:1px solid var(--line-strong);
-  margin-left:6px; align-self:center; transform:translateY(-1px);}
+  margin-left:6px; align-self:center; transform:translateY(-1px); white-space:nowrap;}
+.brand-date{white-space:nowrap;}
 .brand:hover, .brand:focus, .brand:active, .brand:visited{text-decoration:none;}
 .nav{display:flex; align-items:center; gap:28px;}
 .nav a{color:var(--text-soft); font-family:var(--sans); font-size:14px; font-weight:500; position:relative; padding:2px 0;}
@@ -390,7 +391,7 @@ b,strong{color:var(--strong); font-weight:600;}
 .hm-hero{padding-top:80px; padding-bottom:0; border-bottom:1px solid var(--line);}
 .hm-hero-grid{display:grid; grid-template-columns:1.06fr .94fr; gap:64px; align-items:start; padding-bottom:56px;}
 .hm-hero-left .hm-kicker{color:var(--text-faint); margin-bottom:20px;}
-.hm-hero h1{font-family:var(--serif); font-weight:400; font-size:clamp(3.1rem,5.4vw,5rem); line-height:1.04; letter-spacing:-.035em; margin:0 0 .18em; color:var(--text);}
+.hm-hero h1{font-family:var(--serif); font-weight:400; font-size:clamp(1.9rem,3vw,2.75rem); line-height:1.16; letter-spacing:-.03em; margin:0 0 .32em; color:var(--text);}
 .hm-hero h1 em{color:var(--em); font-style:italic;}
 .hm-tagline{font-family:var(--serif); font-size:1.42rem; font-style:italic; color:var(--text-soft); margin:0 0 16px; letter-spacing:-.01em;}
 .hm-intro{font-family:var(--serif); font-size:1.02rem; line-height:1.8; color:var(--text-soft); max-width:540px; margin:0 0 28px;}
@@ -423,7 +424,7 @@ b,strong{color:var(--strong); font-weight:600;}
 .hm-crow .cv small{font-style:normal; font-family:var(--mono); font-size:.68rem; color:var(--text-faint); margin-left:6px;}
 .hm-colophon-foot{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:14px;
   font-family:var(--mono); font-size:.64rem; letter-spacing:.1em; color:var(--text-faint); text-transform:uppercase;}
-.hm-date{border:1px solid var(--link-soft); color:var(--link); padding:4px 10px; letter-spacing:.12em;}
+.hm-date{border:1px solid var(--link-soft); color:var(--link); padding:4px 10px; letter-spacing:.12em; white-space:nowrap; flex:none;}
 
 /* 细条 */
 .hm-ticker{display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; padding:11px 0;
@@ -514,7 +515,7 @@ b,strong{color:var(--strong); font-weight:600;}
   .brand small{font-size:10px; padding-left:8px; margin-left:2px; letter-spacing:.04em;}
   .hm-hero{padding-top:44px;}
   .hm-hero-grid{grid-template-columns:1fr; gap:36px; padding-bottom:36px;}
-  .hm-hero h1{font-size:2.9rem;}
+  .hm-hero h1{font-size:clamp(1.55rem,5.8vw,2rem);}
   .hm-tagline{font-size:1.2rem;}
   .hm-colophon{margin-top:0;}
   .hm-map{width:150px; height:86px;}
