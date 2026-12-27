@@ -38,8 +38,8 @@
 
 .note-content p{margin:0 0 1.2em; text-wrap:pretty;}
 .note-content strong{color:var(--strong); font-weight:600;}
-.note-content a{color:var(--nc-text); border-bottom:1px solid var(--nc-accent); text-decoration:none; transition:color .15s;}
-.note-content a:hover{color:var(--nc-primary); text-decoration:none;}
+.note-content a{color:var(--nc-text); text-decoration:none; transition:color .15s;}
+.note-content a:hover{color:var(--nc-primary); outline:1px solid var(--nc-accent); outline-offset:2px; border-radius:2px; text-decoration:none;}
 .note-content mark{background:var(--nc-mark-bg); color:var(--nc-mark-text); padding:2px 5px; border-radius:3px;}
 .note-content ul,.note-content ol{margin:.8em 0 1.2em; padding-left:1.5em;}
 .note-content li{margin:.4em 0;}
