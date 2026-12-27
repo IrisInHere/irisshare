@@ -14,7 +14,7 @@
   --nc-code-bg:var(--paper);
 
   max-width:860px; width:100%; margin:0 auto; min-width:0; box-sizing:border-box;
-  font-family:var(--cjk-sans);
+  font-family:var(--serif);
   font-size:var(--content-font-size,17px);
   line-height:1.85; letter-spacing:var(--cjk-track-body); color:var(--nc-text);
   word-break:break-word; overflow-wrap:anywhere;

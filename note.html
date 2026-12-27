@@ -1,19 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:type" content="website">
-<meta property="og:title" content="友间自持 · 笔记">
-<meta property="og:description" content="真实地活，如实地讲，掌握选择。读过的书与走过的路。">
+<meta property="og:title" content="Evolution · @IRIS">
+<meta property="og:description" content="Among Friends, On Our Own Terms.">
 <meta property="og:url" content="https://irisinhere.github.io/irisshare/note.html">
 <meta property="og:image" content="https://irisinhere.github.io/irisshare/assets/img/og-cover-v9.png">
-<title>友间自持 · 笔记</title>
+<title>Evolution · @IRIS</title>
 <script>try{const t=localStorage.getItem('irisshare-theme');document.documentElement.setAttribute('data-theme',t||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
 <script>
-/* 详情页入口统一规范化：折叠重复目录（reading/reading/…）、解码、去反斜杠。
- * 必须早于所有外部 JS——reading.js 直接从 location.search 取 file。
- * 修正后用 replaceState 改回址栏，旧链接 / 旧书签 / 拼错的入口都能正常打开。 */
+/* 详情页入口统一规范化：解码、去反斜杠、折叠重复目录段，防止越界路径。 */
 (function(){
   var raw=new URLSearchParams(location.search).get('file');
   if(!raw) return;
@@ -33,25 +31,23 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261226m">
-<link rel="stylesheet" href="assets/css/iris-note.css?v=20261226m">
-<link rel="stylesheet" href="assets/css/reading.css?v=20261226m">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/iris-note.css?v=20261227a">
 <link rel="stylesheet" href="assets/js/lib/katex/katex.min.css">
 <link id="hljs-theme" rel="stylesheet" href="assets/css/hljs-light.css">
 </head>
 <body class="note-page">
 <header class="site-header"><div class="inner">
-  <a class="brand" href="index.html" aria-label="友间自持，首页"><span>友间自持</span><svg class="spark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg><small>@IRISSHARE — 26.12.2026</small></a>
+  <a class="brand" href="index.html" aria-label="Evolution, @IRIS — Home"><span>Evolution</span><svg class="spark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg><small>@IRIS</small></a>
   <nav class="nav">
-    <a href="index.html">首页</a>
-    <a href="reading.html">英文阅读</a>
-    <a href="notes.html">阅读笔记</a>
-    <a href="ai-finance.html">AI财务</a>
-    <a href="links.html">常用网站</a>
+    <a href="synthesis.html">Synthesis</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="foray.html">Foray</a>
+    <a href="about.html">About</a>
   </nav>
   <div class="tools">
-    <button class="theme-toggle" id="themeToggle" type="button" title="切换深色 / 浅色" aria-label="切换深色 / 浅色"><svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
-    <a class="btn-pill" href="about.html">关于</a>
+    <button class="theme-toggle" id="themeToggle" type="button" title="Toggle dark / light" aria-label="Toggle dark / light"><svg class="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
   </div>
 </div></header>
 
@@ -59,39 +55,38 @@
   <div class="note-head">
     <div class="note-meta" id="noteMeta" style="display:none"></div>
   </div>
-  <article class="note-content" id="noteBody"><p style="color:var(--text-soft)">加载中…</p></article>
-  <aside class="toc-side" id="tocAside" aria-label="文章目录">
-    <div class="toc-drawer-head"><span>目录</span><button class="toc-close" id="tocClose" type="button" aria-label="收起目录">收起<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <article class="note-content" id="noteBody"><p style="color:var(--text-soft)">Loading…</p></article>
+  <aside class="toc-side" id="tocAside" aria-label="On this page">
+    <div class="toc-drawer-head"><span>Contents</span><button class="toc-close" id="tocClose" type="button" aria-label="Close contents">Close<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div id="toc"></div>
     <div class="toc-util">
-      <div class="toc-util-row"><span class="tu-label">字号</span><span class="tu-val" id="fontLabel">18px</span></div>
+      <div class="toc-util-row"><span class="tu-label">Text size</span><span class="tu-val" id="fontLabel">18px</span></div>
       <div class="toc-util-btns">
-        <button class="tu" id="fontDec" type="button" title="缩小字号">A−</button>
-        <button class="tu" id="fontInc" type="button" title="放大字号">A+</button>
-        <button class="tu" id="fontReset" type="button" title="恢复默认">重置</button>
+        <button class="tu" id="fontDec" type="button" title="Decrease font size">A−</button>
+        <button class="tu" id="fontInc" type="button" title="Increase font size">A+</button>
+        <button class="tu" id="fontReset" type="button" title="Reset font size">Reset</button>
       </div>
     </div>
     <div class="reading-meter" aria-hidden="true"><span class="rm-fill" id="rmFill"></span><span class="rm-rest" id="rmRest">░░░░░░░░░░░░░░░░░░░░</span><span class="rm-pct" id="rmPct">00%</span></div>
   </aside>
 </main>
 
-<button class="toc-handle" id="tocHandle" type="button" aria-controls="tocAside" aria-expanded="false" aria-label="展开文章目录"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>目录</span></button>
+<button class="toc-handle" id="tocHandle" type="button" aria-controls="tocAside" aria-expanded="false" aria-label="Toggle contents"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Contents</span></button>
 <div class="toc-scrim" id="tocScrim" aria-hidden="true"></div>
 
 <footer class="site-footer"><div class="inner">
-  <span>© 2026 友间自持</span>
-  <span>真实地活，如实地讲，掌握选择 · <a href="about.html">关于</a></span>
+  <span>© 2026 Evolution · @IRIS</span>
+  <span>Among Friends, On Our Own Terms · <a href="about.html">About</a></span>
 </div></footer>
 <script src="assets/js/lib/marked.umd.js"></script>
 <script src="assets/js/lib/katex/katex.min.js"></script>
 <script src="assets/js/lib/highlight.min.js"></script>
-<script src="assets/js/content.js?v=20261226m"></script>
-<script src="assets/js/md-render.js?v=20261226m"></script>
-<script src="assets/js/site.js?v=20261226m"></script>
-<script src="assets/js/reading.js?v=20261226m"></script>
+<script src="assets/js/content.js?v=20261227a"></script>
+<script src="assets/js/md-render.js?v=20261227a"></script>
+<script src="assets/js/site.js?v=20261227a"></script>
 <script>
   var noteFile=window.__noteFile||new URLSearchParams(location.search).get('file');
-  if(noteFile && /^(reading|notes|ai-finance)\//.test(noteFile) && window.renderNote) renderNote(noteFile);
-  else document.getElementById('noteBody').innerHTML='<p style="color:var(--em)">'+(noteFile?'不支持的笔记路径。':'未指定笔记文件。')+'</p>';
+  if(noteFile && /^(synthesis|praxis|foray)\//.test(noteFile) && window.renderNote) renderNote(noteFile);
+  else document.getElementById('noteBody').innerHTML='<p style="color:var(--em)">'+(noteFile?'Unsupported note path.':'No note specified.')+'</p>';
 </script>
 </body></html>

@@ -95,7 +95,7 @@
    * 拦复制 / 剪切 / 正文右键 / 正文拖拽；不禁用选中，划词查词与划词翻译必须可用。
    * 这一层只挡顺手复制，挡不住 DevTools、查看源代码、curl、截图 OCR——那是静态站的物理限制。 */
   (function(){
-    const NOTICE='© 2026 友间自持 · 本站文章未经许可请勿转载、复制或搬运。';
+    const NOTICE='© 2026 Evolution · @IRIS (友间自持) · Original writing. Please do not reproduce without permission.';
     let toast=null, timer=null;
     const css=document.createElement('style');
     css.textContent='.cp-toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,12px);'
@@ -127,7 +127,7 @@
         if(editable(e.target)) return;          // 搜索框等输入区域不拦
         e.preventDefault();
         if(e.clipboardData){ try{ e.clipboardData.setData('text/plain',NOTICE); }catch(err){} }
-        hint('本页内容未经许可请勿复制');
+        hint('Original writing — please do not reproduce without permission.');
       },true);
     });
     ['contextmenu','dragstart'].forEach(type=>{
@@ -143,7 +143,7 @@
       if(inner.querySelector('.copyright-note')) return;
       const s=document.createElement('span');
       s.className='copyright-note';
-      s.textContent='未经许可请勿转载、复制或搬运本站文章';
+      s.textContent='Original writing · Please do not reproduce without permission';
       inner.appendChild(s);
     });
   })();

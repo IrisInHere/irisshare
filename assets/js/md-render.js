@@ -149,13 +149,13 @@
 
         const metaEl=document.getElementById('noteMeta');
         if(metaEl){
-          const title=fm.title||'笔记';
-          const mod=/^reading\//.test(file)?['reading.html','英文阅读']:/^ai-finance\//.test(file)?['ai-finance.html','AI 财务']:['notes.html','阅读笔记'];
-          const crumb='<div class="breadcrumb"><a href="index.html">IrisShare</a><span class="sep">/</span>'
+          const title=fm.title||'Untitled';
+          const mod=/^synthesis\//.test(file)?['synthesis.html','Synthesis']:/^praxis\//.test(file)?['praxis.html','Praxis']:['foray.html','Foray'];
+          const crumb='<div class="breadcrumb"><a href="index.html">Evolution</a><span class="sep">/</span>'
             +'<a href="'+mod[0]+'">'+mod[1]+'</a><span class="sep">/</span><span>'+esc(title)+'</span></div>';
           const plain=body.replace(/```[\s\S]*?```/g,'').replace(/[#>*`_~|\[\]]/g,'').replace(/\s+/g,'');
           const chars=plain.length, mins=Math.max(1,Math.round(chars/400));
-          const parts=['<span>约 '+chars+' 字 · 约 '+mins+' 分钟</span>'];
+          const parts=['<span>~'+chars+' chars · ~'+mins+' min read</span>'];
           if(fm.book_id) parts.push('<span class="mid">ID '+esc(fm.book_id)+'</span>');
           if(fm.author) parts.push('<span class="ma">'+esc(fm.author)+'</span>');
           const cat=fm.genre||fm.category||'';
@@ -171,8 +171,8 @@
           let items=toc.filter(t=>t.lv>=2 && t.lv<=4);
           if(!items.length) items=toc.slice(0,1);
           const base=items.length?Math.min.apply(null,items.map(t=>t.lv)):2;
-          let html='<div class="toc-panel"><h4>目录</h4>'
-            +'<div class="toc-lang-head"><span>章节</span><span class="toc-count">共 '+items.length+' 节</span></div>';
+          let html='<div class="toc-panel"><h4>Contents</h4>'
+            +'<div class="toc-lang-head"><span>Sections</span><span class="toc-count">'+items.length+' sections</span></div>';
           if(items.length){
             html+='<ol class="toc-list">';
             items.forEach(t=>{
@@ -181,7 +181,7 @@
             });
             html+='</ol>';
           } else {
-            html+='<div class="toc-empty">本篇暂无小节</div>';
+            html+='<div class="toc-empty">No sections yet</div>';
           }
           html+='</div>';
           tocEl.innerHTML=html;
@@ -216,11 +216,11 @@
         if(!box.querySelector('.content-copyright')){
           const cr=document.createElement('div');
           cr.className='content-copyright';
-          cr.textContent='© 2026 友间自持 · 本文及本页内容为原创整理，未经许可请勿转载、复制或搬运。';
+          cr.textContent='© 2026 Evolution · @IRIS (友间自持) · Original writing. Please do not reproduce without permission.';
           box.appendChild(cr);
         }
-        document.title='友间自持 · '+(fm.title||'笔记');
+        document.title=(fm.title||'Untitled')+' · Evolution @IRIS';
       })
-      .catch(err=>{ box.innerHTML='<p style="color:var(--em);margin-bottom:10px">笔记加载失败：'+err.message+'</p><button id="noteRetry" style="border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 16px;cursor:pointer">重试</button>'; const rb=document.getElementById('noteRetry'); if(rb) rb.onclick=()=>{ box.innerHTML='<p style="color:var(--text-soft)">加载中…</p>'; renderNote(file); }; });
+      .catch(err=>{ box.innerHTML='<p style="color:var(--em);margin-bottom:10px">Failed to load entry: '+err.message+'</p><button id="noteRetry" style="border:1px solid var(--line-strong);background:var(--paper);color:var(--text);border-radius:8px;padding:7px 16px;cursor:pointer">Retry</button>'; const rb=document.getElementById('noteRetry'); if(rb) rb.onclick=()=>{ box.innerHTML='<p style="color:var(--text-soft)">Loading…</p>'; renderNote(file); }; });
   };
 })();

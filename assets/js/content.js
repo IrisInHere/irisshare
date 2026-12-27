@@ -7,7 +7,7 @@
   'use strict';
   function contentPath(file){
     var f=String(file||'').replace(/^\/+/,'');
-    var m=/^(reading|notes|ai-finance)\/(.+)\.md$/i.exec(f);
+    var m=/^(synthesis|praxis|foray)\/(.+)\.md$/i.exec(f);
     if(!m) return f;                       // 非文章文件（兜底）：原样请求
     return 'content/'+m[1]+'/'+encodeURIComponent(m[2])+'.txt';
   }

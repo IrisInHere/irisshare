@@ -1,8 +1,7 @@
-/* notes.js — 列表页（阅读笔记 / AI财务 通用）：manifest + 全文搜索 + 分类筛选
- * 卡片渲染为「白底信息卡」（简约风 · 商务蓝）。
- * 页面 body 加 data-folder="ai-finance" 即切换为 AI财务 模块。 */
+/* notes.js — 栏目列表页（Synthesis / Praxis / Foray 通用）：manifest + 全文搜索 + 分类筛选
+ * 页面 body 加 data-folder="synthesis|praxis|foray" 即切换对应模块。 */
 (function(){
-  const FOLDER=document.body.dataset.folder||'notes';
+  const FOLDER=document.body.dataset.folder||'synthesis';
   const listEl=document.getElementById('noteList');
   const tagsEl=document.getElementById('tagBar');
   const searchEl=document.getElementById('searchInput');
@@ -25,7 +24,7 @@
       DATA=items;
       // 分类（书架）筛选条：按 genre 去重
       const genres=[...new Set(items.map(i=>i.genre).filter(Boolean))].sort();
-      tagsEl.innerHTML='<span class="tag all active" data-genre="">全部</span>'
+      tagsEl.innerHTML='<span class="tag all active" data-genre="">All</span>'
         + genres.map(g=>'<span class="tag" data-genre="'+esc(g)+'">'+esc(g)+'</span>').join('');
       tagsEl.querySelectorAll('.tag').forEach(el=>el.onclick=()=>{
         const g=el.dataset.genre;
@@ -36,7 +35,7 @@
       render();
       if(searchEl) searchEl.addEventListener('input', render);
     })
-    .catch(e=>{ listEl.innerHTML='<div class="empty">加载失败：'+e.message+'</div>'; });
+    .catch(e=>{ listEl.innerHTML='<div class="empty">Failed to load: '+e.message+'</div>'; });
 
   function render(){
     const q=(searchEl?searchEl.value:'').trim().toLowerCase();
@@ -46,12 +45,13 @@
       const hay=((m.title||'')+' '+(m.author||'')+' '+(m.tags||[]).join(' ')+' '+stripMd(m.raw)).toLowerCase();
       return hay.includes(q);
     });
-    if(!filtered.length){ listEl.innerHTML='<div class="empty">没有匹配的笔记</div>'; return; }
+    if(!filtered.length){ listEl.innerHTML='<div class="empty">No matching entries.</div>'; return; }
     listEl.innerHTML=filtered.map(m=>{
       const tags=(m.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
       const title=esc(m.title||m.file);
       const id=m.book_id?'<span class="bookid">#'+esc(m.book_id)+'</span>':'';
-      const metaBits=[esc(m.author||'佚名')];
+      const metaBits=[];
+      if(m.author) metaBits.push(esc(m.author));
       if(m.genre) metaBits.push(esc(m.genre));
       if(m.date) metaBits.push(esc(m.date));
       const sum=m.summary?'<div class="sum">'+esc(m.summary)+'</div>':'';

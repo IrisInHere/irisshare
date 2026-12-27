@@ -1,0 +1,35 @@
+/* about.css — 版式 1:1 对齐 https://lixiaolai.com/about 的 .page-head / .about-grid / .longform */
+.page-head{padding:72px 0 48px;}
+.page-head h1{font-size:clamp(2.625rem,6vw,4.75rem);}
+.page-head .lede{font-family:var(--serif-body);font-size:1.25rem;font-weight:400;line-height:1.55;color:var(--text-soft);max-width:var(--measure-wide);margin:0;}
+.page-head .hero-rubric{margin-bottom:4px;}
+
+.chapter{padding:40px 0 72px;border-bottom:1px solid var(--line-strong);}
+.about-grid{display:grid;grid-template-columns:240px 1fr;gap:64px;align-items:start;}
+.about-aside{position:sticky;top:88px;align-self:start;font-family:var(--mono);font-size:12px;}
+.about-aside h4{font-family:var(--mono);font-size:10px;letter-spacing:var(--track-numeral);text-transform:uppercase;color:var(--accent);margin:0 0 12px;}
+.about-aside h4+ul{margin-bottom:28px;}
+.about-aside ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;}
+.about-aside a{color:var(--text-soft);padding:3px 0;display:block;border-left:2px solid transparent;padding-left:8px;margin-left:-10px;text-decoration:none;}
+.about-aside a:hover{color:var(--text);border-left-color:var(--accent);text-decoration:none;}
+
+.longform section{padding:0 0 40px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+.longform section:last-child{border-bottom:0;margin-bottom:0;}
+.longform h2{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:var(--track-tight-1);margin:0 0 18px;color:var(--text);}
+.longform h2 em{font-style:italic;font-weight:300;color:var(--text-soft);}
+.longform p{font-family:var(--serif);font-size:17px;line-height:var(--lh-relaxed-plus);color:var(--text);max-width:var(--measure-wide);margin:0 0 1em;}
+.longform ul{font-family:var(--serif);font-size:17px;line-height:var(--lh-relaxed-plus);padding-left:20px;max-width:var(--measure-wide);margin:0;}
+.longform ul li{margin-bottom:4px;}
+.longform ul li a{color:var(--text);border-bottom:1px solid var(--line-strong);padding-bottom:1px;text-decoration:none;}
+.longform ul li a:hover{color:var(--accent-ink);border-bottom-color:var(--accent);}
+.longform strong{color:var(--strong);font-weight:600;}
+.longform .pullquote{position:relative;font-family:var(--cjk-sans);font-style:normal;font-size:.9em;letter-spacing:var(--cjk-track-body);line-height:var(--lh-loose);color:var(--text-soft);border-left:0;padding:6px 0 6px 22px;margin:1.8em 0;font-weight:300;max-width:var(--measure-wide);}
+.longform .pullquote::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);border-radius:999px;}
+.longform .pullquote .en{display:block;margin-top:.4em;font-family:var(--serif);font-style:italic;letter-spacing:normal;line-height:1.55;color:var(--text-faint);}
+.longform .muted{color:var(--text-faint);}
+
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .about-aside{position:static;}
+  .longform h2{font-size:24px;}
+}
